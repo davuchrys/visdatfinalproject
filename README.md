@@ -20,11 +20,11 @@
 
 ## Status
 
-- [x] **Davu** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2, slide 1–2, naskah video (tinggal rekam)
+- [x] **Davu** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2, slide 1–2, naskah presentasi
 - [ ] **Raffa** — WordCloud & peta (3.1–3.2)
 - [ ] **Tristan** — Jaringan & Bokeh (3.3–3.4)
 - [ ] **Naufal Rafif** — Animasi, dashboard Chart.js, deploy ke Vercel (3.5–3.6)
-- [ ] **Naufal Ramadhan** — kesimpulan & cek akhir, gabung laporan & slide, edit video
+- [ ] **Naufal Ramadhan** — kesimpulan & cek akhir, gabung laporan, gabung slide & siapkan presentasi
 
 ---
 
@@ -38,7 +38,7 @@ Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk s
 | **Raffa** | M9 Teks, M10 Geospasial | WordCloud | Bar chart frekuensi kata | Peta ISPU |
 | **Tristan** | M11 Jaringan, M12 Interaktif | Jaringan antarstasiun | Jaringan stasiun–polutan | Grafik Bokeh |
 | **Naufal Rafif** | M13 Animasi, M14 Web | Animasi Plotly | Dashboard Chart.js | Deploy ke Vercel |
-| **Naufal Ramadhan** | Penyelesaian | Kesimpulan & cek akhir notebook | Gabung laporan & slide | Edit video |
+| **Naufal Ramadhan** | Penyelesaian | Kesimpulan & cek akhir notebook | Gabung laporan | Gabung slide & siapkan presentasi |
 
 ### Davu
 - [x] Unduh dan bersihkan data, siapkan variabel untuk semua anggota
@@ -62,24 +62,24 @@ Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk s
 
 ### Naufal Ramadhan
 - [ ] Kesimpulan (minimal 5 insight, kendala, rencana pengembangan), daftar pustaka, dan Restart & Run All terakhir
-- [ ] Gabungkan tulisan dan slide semua anggota jadi satu laporan PDF dan satu file slide
-- [ ] Edit dan gabungkan video
+- [ ] Gabungkan tulisan semua anggota jadi satu laporan PDF
+- [ ] Gabungkan slide semua anggota jadi satu file, siapkan demo dashboard, dan atur latihan bareng
 
 ### Semua anggota (porsinya sama)
 - [ ] Tulis bagian laporan sendiri sampai siap tempel. Davu: Bab 1–2 *(draf sudah ada)*. Raffa, Tristan, Naufal Rafif: bagian masing-masing di Bab 3, dari interpretasi di notebook. Naufal Ramadhan: Bab 4.
 - [ ] Buat **maksimal 2 slide** untuk bagian sendiri, lalu kirim ke Naufal Ramadhan. Davu: `slide/Slide_1-2_Davu.pptx` *(sudah ada, gaya slide-nya bisa diikuti)*.
-- [ ] Rekam video presentasi bagian sendiri (± 2 menit). Contoh naskah: `slide/Naskah_Davu.md`.
+- [ ] Siapkan naskah dan latihan presentasi langsung untuk bagian sendiri (± 2 menit). Contoh naskah: `slide/Naskah_Davu.md`.
 - [ ] Isi log AI di `Log/` dan baris sendiri di tabel Deklarasi AI notebook.
 - [ ] Pahami kode bagian sendiri, karena bisa ditanya dosen.
 
-> Soal resmi final project belum ada di repo ini. Daftar yang dikumpulkan mengikuti midterm dulu (notebook, laporan PDF, slide, video, deklarasi AI). Cocokkan lagi dengan soal, terutama batas halaman, jumlah slide, dan durasi video.
+> Soal resmi final project belum ada di repo ini. Daftar yang dikumpulkan mengikuti midterm dulu (notebook, laporan PDF, slide, deklarasi AI), tetapi presentasinya langsung, bukan video. Cocokkan lagi dengan soal, terutama batas halaman, jumlah slide, dan durasi presentasi.
 
 ## Urutan kerja
 
 1. **Davu** — push data bersih dan kerangka. *(selesai)*
 2. **Raffa, Tristan, Naufal Rafif** — kerjakan bagian masing-masing secara **paralel**. Naufal Rafif deploy setelah hasil Raffa dan Tristan masuk.
 3. **Naufal Ramadhan** — kesimpulan, cek akhir, gabungkan laporan dan slide. Kerangka laporan dan Bab 1–2 bisa dimulai dari sekarang.
-4. **Semua** — rekam bagian sendiri, lalu Naufal Ramadhan gabungkan videonya.
+4. **Semua** — latihan bareng memakai slide gabungan dan dashboard, lalu presentasi langsung.
 
 ---
 

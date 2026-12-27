@@ -12,7 +12,7 @@
 |----|---------------|---------------------|--------------------------------|------------------------|
 | 1  | Claude (Claude Code) | Perencanaan proyek | Membaca materi Minggu 9–14, membagi jobdesk, membuat struktur folder & README | Tinggi |
 | 2  | Claude (Claude Code) | Dataset & kerangka | Script unduh, cleaning, profiling, kerangka notebook & web, draf Bab 1–2 | Tinggi |
-| 3  | Claude (Claude Code) | Slide & naskah | Membuat 2 slide pembuka dan draf naskah video | Tinggi |
+| 3  | Claude (Claude Code) | Slide & naskah | Membuat 2 slide pembuka dan draf naskah presentasi | Tinggi |
 
 ---
 
@@ -58,17 +58,24 @@ pembagian tugas harus adil ya
 
 - **Tanggal:** 2026-12-27
 - **Tools AI:** Claude (Claude Code, VS Code)
-- **Bagian yang dibantu:** Slide 1–2 dan naskah video
+- **Bagian yang dibantu:** Slide 1–2 dan naskah presentasi
 - **Screenshot:** *(TODO Davu: ambil screenshot percakapan)*
 
 **Prompt:**
 ```
 oke kerjakan bagianku
 ```
+```
+yaudah aku sekarang harus apa?
+```
+```
+nanti kita presentasi langsung kok, gak video
+```
 
 **Ringkasan jawaban AI:**
 - AI membuat 2 slide: pembuka dengan daftar anggota, dan dataset dengan hasil cleaning, grafik per stasiun, serta batasan data.
 - AI membuat draf naskah video sekitar 2 menit, yang juga dimasukkan ke catatan pembicara di slide.
+- Setelah aku bilang presentasinya langsung, AI menghapus tugas video dari README dan menyesuaikan jobdesk Naufal Ramadhan.
 
 **Yang aku pakai / ubah dari jawaban AI:**
 *(TODO Davu: tulis sendiri setelah memeriksa hasilnya)*
