@@ -35,11 +35,15 @@ https://github.com/davuchrys/visdatfinalproject
 
 nanti push ke sini
 ```
+```
+lah, per orang mah kerjain sekali. kok aku 2 kali gimana sih
+```
 
 **Ringkasan jawaban AI:**
 - AI membaca materi Minggu 9–14 dan repo midterm, lalu mengusulkan pembagian jobdesk untuk 5 anggota.
 - AI memeriksa dataset dan menemukan data 2022 kosong, 2.409 baris tanpa data, dan 182 baris yang kolomnya bergeser.
 - AI membuat script unduh, notebook bagian Pendahuluan dan Dataset, sel kosong untuk anggota lain, kerangka dashboard web, README, dan draf Bab 1–2.
+- AI memindahkan Run All akhir dan deploy Vercel ke Naufal Rafif, supaya tiap orang mengerjakan bagiannya satu kali.
 
 **Yang aku pakai / ubah dari jawaban AI:**
 *(TODO Davu: tulis sendiri setelah memeriksa hasilnya)*

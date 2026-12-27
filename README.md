@@ -2,7 +2,7 @@
 
 **Judul:** Dashboard Kualitas Udara DKI Jakarta 2010–2025: Tren Polusi per Stasiun Pemantau
 **Topik:** Lingkungan dan Cuaca
-**Link dashboard:** *(belum dideploy, diisi Davu)*
+**Link dashboard:** *(belum dideploy, diisi Naufal Rafif)*
 
 **Sumber data:** Satu Data Jakarta (Dinas Lingkungan Hidup DKI Jakarta), via [Kaggle senadu34](https://www.kaggle.com/datasets/senadu34/air-quality-index-in-jakarta-2010-2021)
 **Periode:** 1 Jan 2010 – 28 Feb 2025, harian
@@ -20,11 +20,10 @@
 
 ## Status
 
-- [x] **Davu, tahap 1** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2
+- [x] **Davu** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2
 - [ ] **Raffa** — WordCloud & peta (3.1–3.2)
 - [ ] **Tristan** — Jaringan & Bokeh (3.3–3.4)
-- [ ] **Naufal Rafif** — Animasi & dashboard Chart.js (3.5–3.6)
-- [ ] **Davu, tahap 2** — gabungkan, Run All, deploy ke Vercel
+- [ ] **Naufal Rafif** — Animasi, dashboard Chart.js, Run All, deploy ke Vercel (3.5–3.6)
 - [ ] **Naufal Ramadhan** — kesimpulan, deklarasi AI, daftar pustaka, laporan, slide, video
 
 ---
@@ -33,18 +32,16 @@
 
 | Anggota | Materi | Di notebook / web | Di laporan & slide |
 |---------|--------|-------------------|--------------------|
-| **Davu** | Koordinator, data, deploy (M14) | Data, cleaning, kerangka notebook & web. Di akhir: gabungkan, Run All, deploy | Bab 1 Pendahuluan, Bab 2 Dataset |
+| **Davu** | Data & kerangka | Data, cleaning, kerangka notebook & web | Bab 1 Pendahuluan, Bab 2 Dataset |
 | **Raffa** | M9 Teks, M10 Geospasial | 3.1 WordCloud, 3.2 Peta | Bab 3: teks & peta |
 | **Tristan** | M11 Jaringan, M12 Interaktif | 3.3 Jaringan, 3.4 Bokeh | Bab 3: jaringan & Bokeh |
-| **Naufal Rafif** | M13 Animasi, M14 Web | 3.5 Animasi, 3.6 isi dashboard `web/` | Bab 3: animasi & dashboard |
+| **Naufal Rafif** | M13 Animasi, M14 Web | 3.5 Animasi, 3.6 isi dashboard `web/`, cek Run All, deploy ke Vercel | Bab 3: animasi & dashboard |
 | **Naufal Ramadhan** | Laporan, slide, video | Bagian 4–6: Kesimpulan, Deklarasi AI, Daftar Pustaka | Bab 4 Kesimpulan, laporan final, slide, video |
 
 ### Davu
 - [x] Unduh dan bersihkan data, siapkan variabel untuk semua anggota
 - [x] Kerangka notebook dan kerangka web
 - [x] Draf Bab 1–2 di [laporan/Bab1_2_Davu.md](laporan/Bab1_2_Davu.md)
-- [ ] Gabungkan semua bagian, Restart & Run All, perbaiki error
-- [ ] Deploy ke Vercel, tulis link-nya di README dan notebook
 
 ### Raffa
 - [ ] WordCloud frekuensi stasiun, polutan, dan bulan pada hari tidak sehat → `web/aset/02_wordcloud.png`
@@ -63,6 +60,8 @@
 - [ ] Animasi Plotly Express → `web/aset/animasi_plotly.html`
 - [ ] Tiga grafik Chart.js (line, bar, pie) + filter di `web/app.js` dan `web/index.html`
 - [ ] Interpretasi animasi dan dashboard
+- [ ] Pull hasil Raffa & Tristan, Restart & Run All, perbaiki error
+- [ ] Deploy ke Vercel, tulis link-nya di README dan notebook
 
 ### Naufal Ramadhan
 - [ ] Kesimpulan: minimal 5 insight, kendala, rencana pengembangan
@@ -81,10 +80,11 @@
 ## Urutan kerja
 
 1. **Davu** — push data bersih dan kerangka. *(selesai)*
-2. **Raffa, Tristan, Naufal Rafif** — kerjakan bagian masing-masing secara **paralel**.
-3. **Davu** — gabungkan, Restart & Run All, deploy ke Vercel.
+2. **Raffa, Tristan** — kerjakan bagian masing-masing secara **paralel**.
+3. **Naufal Rafif** — animasi dan dashboard (boleh dicicil sejak langkah 1). Setelah Raffa & Tristan push: Restart & Run All, lalu deploy ke Vercel.
 4. **Naufal Ramadhan** — susun kesimpulan, laporan, dan slide. Bab 1–2 bisa dimulai dari sekarang.
-5. **Semua** — rekam video, lalu Naufal Ramadhan edit dan gabungkan.
+
+Setiap orang cukup mengerjakan bagiannya **satu kali**. Setelah itu **semua** merekam video, lalu Naufal Ramadhan edit dan gabungkan.
 
 ---
 
@@ -122,14 +122,18 @@ Coba di komputer sendiri: `python -m http.server 8000 -d web`, lalu buka http://
 
 Gambar, GIF, dan HTML di `web/aset/` **muncul otomatis** kalau nama filenya sama dengan yang ada di checklist jobdesk.
 
-### Deploy ke Vercel (Davu)
+### Deploy ke Vercel (Naufal Rafif)
 
-1. Login ke [vercel.com](https://vercel.com) dengan akun GitHub `davuchrys`.
-2. **Add New → Project**, pilih repo `visdatfinalproject`.
-3. Isi **Root Directory** dengan `web` dan **Framework Preset** dengan `Other`. Build Command dikosongkan.
-4. Klik **Deploy**, lalu tulis link-nya di bagian atas README ini dan di Bagian 3.6 notebook.
+Lakukan setelah hasil Raffa dan Tristan masuk dan notebook lulus Run All. Pakai akun Vercel sendiri lewat terminal:
 
-Setelah tersambung, setiap push ke branch `main` akan memperbarui dashboard secara otomatis.
+```
+npm install -g vercel
+vercel login
+cd web
+vercel --prod
+```
+
+Jalankan dari folder `web`, bukan dari folder utama, dan terima pilihan bawaannya. Setelah selesai, tulis link-nya di bagian atas README ini dan di Bagian 3.6 notebook. Kalau isi `web/` berubah lagi, ulangi `vercel --prod`.
 
 ---
 
