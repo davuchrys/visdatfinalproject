@@ -12,6 +12,7 @@
 |----|---------------|---------------------|--------------------------------|------------------------|
 | 1  | Claude (Claude Code) | Perencanaan proyek | Membaca materi Minggu 9–14, membagi jobdesk, membuat struktur folder & README | Tinggi |
 | 2  | Claude (Claude Code) | Dataset & kerangka | Script unduh, cleaning, profiling, kerangka notebook & web, draf Bab 1–2 | Tinggi |
+| 3  | Claude (Claude Code) | Slide & naskah | Membuat 2 slide pembuka dan draf naskah video | Tinggi |
 
 ---
 
@@ -47,6 +48,27 @@ pembagian tugas harus adil ya
 - AI memeriksa dataset dan menemukan data 2022 kosong, 2.409 baris tanpa data, dan 182 baris yang kolomnya bergeser.
 - AI membuat script unduh, notebook bagian Pendahuluan dan Dataset, sel kosong untuk anggota lain, kerangka dashboard web, README, dan draf Bab 1–2.
 - AI merapikan jobdesk: tiap orang mengerjakan bagiannya satu kali, masing-masing 3 pekerjaan utama, dengan tulisan laporan dan slide dibagi rata.
+
+**Yang aku pakai / ubah dari jawaban AI:**
+*(TODO Davu: tulis sendiri setelah memeriksa hasilnya)*
+
+---
+
+## Entri 2
+
+- **Tanggal:** 2026-12-27
+- **Tools AI:** Claude (Claude Code, VS Code)
+- **Bagian yang dibantu:** Slide 1–2 dan naskah video
+- **Screenshot:** *(TODO Davu: ambil screenshot percakapan)*
+
+**Prompt:**
+```
+oke kerjakan bagianku
+```
+
+**Ringkasan jawaban AI:**
+- AI membuat 2 slide: pembuka dengan daftar anggota, dan dataset dengan hasil cleaning, grafik per stasiun, serta batasan data.
+- AI membuat draf naskah video sekitar 2 menit, yang juga dimasukkan ke catatan pembicara di slide.
 
 **Yang aku pakai / ubah dari jawaban AI:**
 *(TODO Davu: tulis sendiri setelah memeriksa hasilnya)*

@@ -20,7 +20,7 @@
 
 ## Status
 
-- [x] **Davu** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2
+- [x] **Davu** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2, slide 1–2, naskah video (tinggal rekam)
 - [ ] **Raffa** — WordCloud & peta (3.1–3.2)
 - [ ] **Tristan** — Jaringan & Bokeh (3.3–3.4)
 - [ ] **Naufal Rafif** — Animasi, dashboard Chart.js, deploy ke Vercel (3.5–3.6)
@@ -67,8 +67,8 @@ Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk s
 
 ### Semua anggota (porsinya sama)
 - [ ] Tulis bagian laporan sendiri sampai siap tempel. Davu: Bab 1–2 *(draf sudah ada)*. Raffa, Tristan, Naufal Rafif: bagian masing-masing di Bab 3, dari interpretasi di notebook. Naufal Ramadhan: Bab 4.
-- [ ] Buat **maksimal 2 slide** untuk bagian sendiri, lalu kirim ke Naufal Ramadhan.
-- [ ] Rekam video presentasi bagian sendiri (± 2 menit).
+- [ ] Buat **maksimal 2 slide** untuk bagian sendiri, lalu kirim ke Naufal Ramadhan. Davu: `slide/Slide_1-2_Davu.pptx` *(sudah ada, gaya slide-nya bisa diikuti)*.
+- [ ] Rekam video presentasi bagian sendiri (± 2 menit). Contoh naskah: `slide/Naskah_Davu.md`.
 - [ ] Isi log AI di `Log/` dan baris sendiri di tabel Deklarasi AI notebook.
 - [ ] Pahami kode bagian sendiri, karena bisa ditanya dosen.
 
