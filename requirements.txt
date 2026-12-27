@@ -1,0 +1,13 @@
+pandas
+numpy
+matplotlib
+seaborn
+geopandas
+wordcloud
+pillow
+networkx
+pyvis
+bokeh
+plotly
+nbformat
+jupyter

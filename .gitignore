@@ -1,0 +1,8 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vercel/
+# materi kuliah milik dosen, tidak ikut di-push
+Minggu-*.pdf

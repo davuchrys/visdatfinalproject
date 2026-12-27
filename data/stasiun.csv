@@ -1,0 +1,6 @@
+kode,stasiun,kota,lat,lon,acuan_osm
+DKI1,Bundaran HI,Jakarta Pusat,-6.1949853,106.8226741,relation/4633700
+DKI2,Kelapa Gading,Jakarta Utara,-6.1599379,106.9024826,relation/5802414
+DKI3,Jagakarsa,Jakarta Selatan,-6.3301011,106.8222371,relation/7415048
+DKI4,Lubang Buaya,Jakarta Timur,-6.2928737,106.9030865,relation/5802370
+DKI5,Kebon Jeruk,Jakarta Barat,-6.1925720,106.7697255,relation/5802392
