@@ -23,68 +23,63 @@
 - [x] **Davu** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2
 - [ ] **Raffa** — WordCloud & peta (3.1–3.2)
 - [ ] **Tristan** — Jaringan & Bokeh (3.3–3.4)
-- [ ] **Naufal Rafif** — Animasi, dashboard Chart.js, Run All, deploy ke Vercel (3.5–3.6)
-- [ ] **Naufal Ramadhan** — kesimpulan, deklarasi AI, daftar pustaka, laporan, slide, video
+- [ ] **Naufal Rafif** — Animasi, dashboard Chart.js, deploy ke Vercel (3.5–3.6)
+- [ ] **Naufal Ramadhan** — kesimpulan & cek akhir, gabung laporan & slide, edit video
 
 ---
 
 ## Jobdesk
 
-| Anggota | Materi | Di notebook / web | Di laporan & slide |
-|---------|--------|-------------------|--------------------|
-| **Davu** | Data & kerangka | Data, cleaning, kerangka notebook & web | Bab 1 Pendahuluan, Bab 2 Dataset |
-| **Raffa** | M9 Teks, M10 Geospasial | 3.1 WordCloud, 3.2 Peta | Bab 3: teks & peta |
-| **Tristan** | M11 Jaringan, M12 Interaktif | 3.3 Jaringan, 3.4 Bokeh | Bab 3: jaringan & Bokeh |
-| **Naufal Rafif** | M13 Animasi, M14 Web | 3.5 Animasi, 3.6 isi dashboard `web/`, cek Run All, deploy ke Vercel | Bab 3: animasi & dashboard |
-| **Naufal Ramadhan** | Laporan, slide, video | Bagian 4–6: Kesimpulan, Deklarasi AI, Daftar Pustaka | Bab 4 Kesimpulan, laporan final, slide, video |
+Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk semua.
+
+| Anggota | Materi | Pekerjaan 1 | Pekerjaan 2 | Pekerjaan 3 |
+|---------|--------|-------------|-------------|-------------|
+| **Davu** | Data | Data & cleaning | Kerangka notebook | Kerangka web |
+| **Raffa** | M9 Teks, M10 Geospasial | WordCloud | Bar chart frekuensi kata | Peta ISPU |
+| **Tristan** | M11 Jaringan, M12 Interaktif | Jaringan antarstasiun | Jaringan stasiun–polutan | Grafik Bokeh |
+| **Naufal Rafif** | M13 Animasi, M14 Web | Animasi Plotly | Dashboard Chart.js | Deploy ke Vercel |
+| **Naufal Ramadhan** | Penyelesaian | Kesimpulan & cek akhir notebook | Gabung laporan & slide | Edit video |
 
 ### Davu
 - [x] Unduh dan bersihkan data, siapkan variabel untuk semua anggota
-- [x] Kerangka notebook dan kerangka web
-- [x] Draf Bab 1–2 di [laporan/Bab1_2_Davu.md](laporan/Bab1_2_Davu.md)
+- [x] Kerangka notebook
+- [x] Kerangka web
 
 ### Raffa
 - [ ] WordCloud frekuensi stasiun, polutan, dan bulan pada hari tidak sehat → `web/aset/02_wordcloud.png`
 - [ ] Bar chart angka asli sebagai pendamping WordCloud
 - [ ] Peta choropleth ISPU per kota + titik stasiun → `web/aset/03_peta_ispu.png`
-- [ ] Interpretasi keduanya
 
 ### Tristan
 - [ ] Weighted network korelasi antarstasiun → `web/aset/04_jaringan_korelasi.png`
 - [ ] Bipartite network stasiun–polutan kritis → `web/aset/05_jaringan_bipartite.png`
 - [ ] Grafik Bokeh dengan hover + widget (`CustomJS`) → `web/aset/bokeh.html`
-- [ ] Interpretasi ketiganya
 
 ### Naufal Rafif
-- [ ] Animasi Matplotlib `FuncAnimation` → `web/aset/animasi_tren.gif`
-- [ ] Animasi Plotly Express → `web/aset/animasi_plotly.html`
-- [ ] Tiga grafik Chart.js (line, bar, pie) + filter di `web/app.js` dan `web/index.html`
-- [ ] Interpretasi animasi dan dashboard
-- [ ] Pull hasil Raffa & Tristan, Restart & Run All, perbaiki error
+- [ ] Animasi Plotly Express → `web/aset/animasi_plotly.html` (versi Matplotlib opsional)
+- [ ] Grafik Chart.js (line, bar, pie) + filter di `web/app.js` dan `web/index.html`
 - [ ] Deploy ke Vercel, tulis link-nya di README dan notebook
 
 ### Naufal Ramadhan
-- [ ] Kesimpulan: minimal 5 insight, kendala, rencana pengembangan
-- [ ] Rekap Deklarasi AI semua anggota (notebook + PDF) dan daftar pustaka
-- [ ] Laporan PDF dan slide
+- [ ] Kesimpulan (minimal 5 insight, kendala, rencana pengembangan), daftar pustaka, dan Restart & Run All terakhir
+- [ ] Gabungkan tulisan dan slide semua anggota jadi satu laporan PDF dan satu file slide
 - [ ] Edit dan gabungkan video
 
-### Semua anggota
-- Tulis interpretasi bagian sendiri, lalu kirim ke Naufal Ramadhan.
-- Isi log AI masing-masing di `Log/`.
-- Presentasikan bagian sendiri di video.
-- Pahami kode bagian sendiri, karena bisa ditanya dosen.
+### Semua anggota (porsinya sama)
+- [ ] Tulis bagian laporan sendiri sampai siap tempel. Davu: Bab 1–2 *(draf sudah ada)*. Raffa, Tristan, Naufal Rafif: bagian masing-masing di Bab 3, dari interpretasi di notebook. Naufal Ramadhan: Bab 4.
+- [ ] Buat **maksimal 2 slide** untuk bagian sendiri, lalu kirim ke Naufal Ramadhan.
+- [ ] Rekam video presentasi bagian sendiri (± 2 menit).
+- [ ] Isi log AI di `Log/` dan baris sendiri di tabel Deklarasi AI notebook.
+- [ ] Pahami kode bagian sendiri, karena bisa ditanya dosen.
 
 > Soal resmi final project belum ada di repo ini. Daftar yang dikumpulkan mengikuti midterm dulu (notebook, laporan PDF, slide, video, deklarasi AI). Cocokkan lagi dengan soal, terutama batas halaman, jumlah slide, dan durasi video.
 
 ## Urutan kerja
 
 1. **Davu** — push data bersih dan kerangka. *(selesai)*
-2. **Raffa, Tristan** — kerjakan bagian masing-masing secara **paralel**.
-3. **Naufal Rafif** — animasi dan dashboard (boleh dicicil sejak langkah 1). Setelah Raffa & Tristan push: Restart & Run All, lalu deploy ke Vercel.
-4. **Naufal Ramadhan** — susun kesimpulan, laporan, dan slide. Bab 1–2 bisa dimulai dari sekarang.
-
-Setiap orang cukup mengerjakan bagiannya **satu kali**. Setelah itu **semua** merekam video, lalu Naufal Ramadhan edit dan gabungkan.
+2. **Raffa, Tristan, Naufal Rafif** — kerjakan bagian masing-masing secara **paralel**. Naufal Rafif deploy setelah hasil Raffa dan Tristan masuk.
+3. **Naufal Ramadhan** — kesimpulan, cek akhir, gabungkan laporan dan slide. Kerangka laporan dan Bab 1–2 bisa dimulai dari sekarang.
+4. **Semua** — rekam bagian sendiri, lalu Naufal Ramadhan gabungkan videonya.
 
 ---
 
@@ -124,7 +119,7 @@ Gambar, GIF, dan HTML di `web/aset/` **muncul otomatis** kalau nama filenya sama
 
 ### Deploy ke Vercel (Naufal Rafif)
 
-Lakukan setelah hasil Raffa dan Tristan masuk dan notebook lulus Run All. Pakai akun Vercel sendiri lewat terminal:
+Lakukan setelah hasil Raffa dan Tristan masuk. Pakai akun Vercel sendiri lewat terminal:
 
 ```
 npm install -g vercel
