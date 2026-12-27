@@ -21,7 +21,7 @@
 - **Tanggal:** 2026-12-27
 - **Tools AI:** Claude (Claude Code, VS Code)
 - **Bagian yang dibantu:** Perencanaan, dataset, kerangka notebook & web, draf laporan Bab 1–2
-- **Screenshot:** *(TODO Davu: ambil screenshot percakapan)*
+- **Screenshot:** [01](Screenshot_AI_103012340479_01.png), [02](Screenshot_AI_103012340479_02.png), [03](Screenshot_AI_103012340479_03.png), [04](Screenshot_AI_103012340479_04.png) (alamat email di gambar 03 ditutup)
 
 **Prompt:**
 ```
@@ -59,7 +59,7 @@ pembagian tugas harus adil ya
 - **Tanggal:** 2026-12-27
 - **Tools AI:** Claude (Claude Code, VS Code)
 - **Bagian yang dibantu:** Slide 1–2 dan naskah presentasi
-- **Screenshot:** *(TODO Davu: ambil screenshot percakapan)*
+- **Screenshot:** [05](Screenshot_AI_103012340479_05.png)
 
 **Prompt:**
 ```
