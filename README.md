@@ -22,7 +22,7 @@
 
 - [x] **Davu** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2, slide 1–2, naskah presentasi
 - [x] **Raffa** — WordCloud, bar chart, peta ISPU, slide 3–4, naskah presentasi
-- [ ] **Tristan** — Jaringan & Bokeh (3.3–3.4)
+- [x] **Tristan** — jaringan korelasi, jaringan stasiun–polutan, grafik Bokeh, draf Bab 3.3–3.4, slide 5–6, naskah presentasi
 - [ ] **Naufal Rafif** — Animasi, dashboard Chart.js, deploy ke Vercel (3.5–3.6)
 - [ ] **Naufal Ramadhan** — kesimpulan & cek akhir, gabung laporan, gabung slide & siapkan presentasi
 
@@ -51,9 +51,9 @@ Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk s
 - [x] Peta choropleth ISPU per kota + titik stasiun → `web/aset/03_peta_ispu.png`
 
 ### Tristan
-- [ ] Weighted network korelasi antarstasiun → `web/aset/04_jaringan_korelasi.png`
-- [ ] Bipartite network stasiun–polutan kritis → `web/aset/05_jaringan_bipartite.png`
-- [ ] Grafik Bokeh dengan hover + widget (`CustomJS`) → `web/aset/bokeh.html`
+- [x] Weighted network korelasi antarstasiun → `web/aset/04_jaringan_korelasi.png`
+- [x] Bipartite network stasiun–polutan kritis → `web/aset/05_jaringan_bipartite.png`
+- [x] Grafik Bokeh dengan hover + widget (`CustomJS`) → `web/aset/bokeh.html`
 
 ### Naufal Rafif
 - [ ] Animasi Plotly Express → `web/aset/animasi_plotly.html` (versi Matplotlib opsional)
