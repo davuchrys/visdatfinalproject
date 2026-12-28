@@ -21,7 +21,7 @@
 ## Status
 
 - [x] **Davu** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2, slide 1–2, naskah presentasi
-- [ ] **Raffa** — WordCloud & peta (3.1–3.2)
+- [x] **Raffa** — WordCloud, bar chart, peta ISPU, slide 3–4, naskah presentasi
 - [ ] **Tristan** — Jaringan & Bokeh (3.3–3.4)
 - [ ] **Naufal Rafif** — Animasi, dashboard Chart.js, deploy ke Vercel (3.5–3.6)
 - [ ] **Naufal Ramadhan** — kesimpulan & cek akhir, gabung laporan, gabung slide & siapkan presentasi
@@ -46,9 +46,9 @@ Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk s
 - [x] Kerangka web
 
 ### Raffa
-- [ ] WordCloud frekuensi stasiun, polutan, dan bulan pada hari tidak sehat → `web/aset/02_wordcloud.png`
-- [ ] Bar chart angka asli sebagai pendamping WordCloud
-- [ ] Peta choropleth ISPU per kota + titik stasiun → `web/aset/03_peta_ispu.png`
+- [x] WordCloud frekuensi stasiun, polutan, dan bulan pada hari tidak sehat → `web/aset/02_wordcloud.png`
+- [x] Bar chart angka asli sebagai pendamping WordCloud
+- [x] Peta choropleth ISPU per kota + titik stasiun → `web/aset/03_peta_ispu.png`
 
 ### Tristan
 - [ ] Weighted network korelasi antarstasiun → `web/aset/04_jaringan_korelasi.png`
