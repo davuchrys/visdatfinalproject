@@ -18,7 +18,7 @@
 
 - **Tanggal:** 2026-12-30
 - **Tools AI:** Claude (Claude Code, aplikasi desktop)
-- **Bagian yang dibantu:** Animasi Plotly, dashboard Chart.js, draf laporan 3.5–3.6, naskah presentasi, slide
+- **Bagian yang dibantu:** Animasi Plotly, dashboard Chart.js, deploy Vercel, draf laporan 3.5–3.6, naskah presentasi, slide
 - **Screenshot:** *(TODO Naufal Rafif: simpan sebagai `Screenshot_AI_103012300403_01.png`)*
 
 **Prompt:**
@@ -32,6 +32,16 @@ Mulai Rencana A: animasi, dashboard, deploy; bagian Ramadhan tidak disentuh
 ```
 udah, untuk commit msg singkat saja seperti "update log" "add this" dll
 ```
+```
+ini gimana? berikan tutor yang lengkap
+```
+(tentang cara login Vercel)
+```
+Sudah login, deploy
+```
+```
+Sudah saya setujui
+```
 
 **Ringkasan jawaban AI:**
 - AI meng-clone repo, membaca README, notebook, dan hasil anggota lain, lalu membuat rencana sebelum mengerjakan.
@@ -40,6 +50,7 @@ udah, untuk commit msg singkat saja seperti "update log" "add this" dll
 - AI menguji dashboard di browser dan pada lebar layar HP, lalu memperbaiki label yang bertabrakan dan legenda yang terpotong.
 - AI menjalankan seluruh notebook dari awal di salinan proyek, lalu memindahkan hanya sel Naufal Rafif ke notebook utama.
 - AI membuat draf laporan Bab 3.5–3.6, naskah presentasi, dan slide 7–8 mengikuti gaya slide sebelumnya.
+- AI memberi panduan login Vercel, men-deploy folder `web`, lalu mengecek halaman yang sudah online.
 - AI mengisi baris Naufal Rafif di tabel Deklarasi AI dan memperbarui checklist README.
 
 **Yang aku pakai / ubah dari jawaban AI:**
