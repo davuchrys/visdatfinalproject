@@ -24,14 +24,28 @@
     </section>
     <p id="galat" class="galat" role="alert" hidden></p>
 
-    <!-- TODO Naufal Rafif: filter stasiun/tahun, satu baris di atas grafik -->
     <section>
       <h2>Tren dan perbandingan stasiun</h2>
-      <div class="kisi">
-        <figure class="lebar"><figcaption>Tren ISPU bulanan</figcaption><div class="kanvas"><canvas id="grafik-garis"></canvas></div></figure>
-        <figure><figcaption>Rata-rata ISPU per stasiun</figcaption><div class="kanvas"><canvas id="grafik-batang"></canvas></div></figure>
-        <figure><figcaption>Porsi hari per kategori ISPU</figcaption><div class="kanvas"><canvas id="grafik-pie"></canvas></div></figure>
+      <div class="filter">
+        <label>Stasiun <select id="filter-stasiun"><option value="semua">Semua stasiun</option></select></label>
+        <label>Tahun <select id="filter-tahun"><option value="semua">Semua tahun</option></select></label>
+        <button type="button" id="filter-reset">Atur ulang</button>
       </div>
+      <p id="filter-info" class="filter-info" aria-live="polite"></p>
+      <div class="kisi">
+        <figure class="lebar"><figcaption>Tren ISPU bulanan</figcaption><div class="kanvas"><canvas id="grafik-garis" role="img" aria-label="Grafik garis ISPU bulanan per stasiun"></canvas></div></figure>
+        <figure><figcaption>Rata-rata ISPU per stasiun</figcaption><div class="kanvas"><canvas id="grafik-batang" role="img" aria-label="Grafik batang rata-rata ISPU per stasiun"></canvas></div></figure>
+        <figure><figcaption>Porsi hari per kategori ISPU</figcaption><div class="kanvas"><canvas id="grafik-pie" role="img" aria-label="Grafik donat porsi hari per kategori ISPU"></canvas></div></figure>
+      </div>
+      <details class="tabel">
+        <summary>Lihat angkanya dalam tabel</summary>
+        <div class="gulir">
+          <table>
+            <thead><tr><th scope="col">Stasiun</th><th scope="col">Rata-rata ISPU</th><th scope="col">Hari berdata</th><th scope="col">Hari di atas 100</th></tr></thead>
+            <tbody id="tabel-isi"></tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <!-- Bagian di bawah terisi otomatis kalau file di folder aset/ sudah ada -->
