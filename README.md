@@ -56,8 +56,8 @@ Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk s
 - [x] Grafik Bokeh dengan hover + widget (`CustomJS`) → `web/aset/bokeh.html`
 
 ### Naufal Rafif
-- [ ] Animasi Plotly Express → `web/aset/animasi_plotly.html` (versi Matplotlib opsional)
-- [ ] Grafik Chart.js (line, bar, pie) + filter di `web/app.js` dan `web/index.html`
+- [x] Animasi Plotly Express → `web/aset/animasi_plotly.html` (versi Matplotlib opsional)
+- [x] Grafik Chart.js (line, bar, pie) + filter di `web/app.js` dan `web/index.html`
 - [ ] Deploy ke Vercel, tulis link-nya di README dan notebook
 
 ### Naufal Ramadhan
