@@ -2,7 +2,7 @@
 
 **Judul:** Dashboard Kualitas Udara DKI Jakarta 2010–2025: Tren Polusi per Stasiun Pemantau
 **Topik:** Lingkungan dan Cuaca
-**Link dashboard:** *(belum dideploy, diisi Naufal Rafif)*
+**Link dashboard:** https://visdat-ispu-jakarta.vercel.app
 
 **Sumber data:** Satu Data Jakarta (Dinas Lingkungan Hidup DKI Jakarta), via [Kaggle senadu34](https://www.kaggle.com/datasets/senadu34/air-quality-index-in-jakarta-2010-2021)
 **Periode:** 1 Jan 2010 – 28 Feb 2025, harian
@@ -23,7 +23,7 @@
 - [x] **Davu** — data bersih, kerangka notebook (lulus Run All), kerangka web, draf Bab 1–2, slide 1–2, naskah presentasi
 - [x] **Raffa** — WordCloud, bar chart, peta ISPU, slide 3–4, naskah presentasi
 - [x] **Tristan** — jaringan korelasi, jaringan stasiun–polutan, grafik Bokeh, draf Bab 3.3–3.4, slide 5–6, naskah presentasi
-- [ ] **Naufal Rafif** — Animasi, dashboard Chart.js, deploy ke Vercel (3.5–3.6)
+- [x] **Naufal Rafif** — animasi Plotly, dashboard Chart.js, deploy ke Vercel, draf Bab 3.5–3.6, slide 7–8, naskah presentasi
 - [ ] **Naufal Ramadhan** — kesimpulan & cek akhir, gabung laporan, gabung slide & siapkan presentasi
 
 ---
@@ -58,7 +58,7 @@ Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk s
 ### Naufal Rafif
 - [x] Animasi Plotly Express → `web/aset/animasi_plotly.html` (versi Matplotlib opsional)
 - [x] Grafik Chart.js (line, bar, pie) + filter di `web/app.js` dan `web/index.html`
-- [ ] Deploy ke Vercel, tulis link-nya di README dan notebook
+- [x] Deploy ke Vercel, tulis link-nya di README dan notebook
 
 ### Naufal Ramadhan
 - [ ] Kesimpulan (minimal 5 insight, kendala, rencana pengembangan), daftar pustaka, dan Restart & Run All terakhir

@@ -47,7 +47,7 @@ Filter stasiun dan tahun berlaku untuk ketiga grafik dan tabel angka sekaligus. 
 
 WordCloud, peta, jaringan, grafik Bokeh, dan animasi Plotly ditampilkan di halaman yang sama. Dashboard di-deploy ke Vercel.
 
-**Link dashboard:** *(TODO Naufal Rafif: isi URL Vercel setelah deploy)*
+**Link dashboard:** https://visdat-ispu-jakarta.vercel.app
 
 #### Hasil
 **Gambar:** `figures/08_dashboard.png` — Tampilan dashboard dengan filter dan tiga grafik Chart.js.
