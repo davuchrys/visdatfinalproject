@@ -5,92 +5,253 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kualitas Udara DKI Jakarta 2010–2025</title>
   <meta name="description" content="Tren ISPU harian di lima stasiun pemantau Jakarta, 2010–2025.">
+  <meta name="theme-color" content="#cfe2ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23102a3c'/%3E%3Cg fill='%23f0c987'%3E%3Ccircle cx='8' cy='22' r='2.4'/%3E%3Ccircle cx='14' cy='17' r='2.4'/%3E%3Ccircle cx='20' cy='10' r='2.4'/%3E%3Ccircle cx='25' cy='19' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
   <!-- Chart.js dari CDN, tidak perlu install -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/bantu.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/grafik.js" defer></script>
+  <script src="js/panel.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Kualitas Udara DKI Jakarta 2010–2025</h1>
-    <p>Tren polusi di lima stasiun pemantau. Makin tinggi angka ISPU, makin buruk udaranya.</p>
+  <a class="lewati" href="#isi">Langsung ke isi</a>
+
+  <nav class="nav" aria-label="Bagian halaman">
+    <div class="nav-dalam">
+      <a class="merek" href="#atas">Udara Jakarta</a>
+      <div class="nav-tautan">
+        <a href="#tren">Tren</a>
+        <a href="#stasiun">Stasiun</a>
+        <a href="#kategori">Kategori</a>
+        <a href="#peta">Peta</a>
+        <a href="#kalender">Kalender</a>
+        <a href="#hubungan">Hubungan</a>
+        <a href="#tahunan">Tahunan</a>
+        <a href="#temuan">Temuan</a>
+        <a href="#metode">Metode</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="atas">
+    <div class="hero-teks">
+      <h1>Lima belas tahun udara Jakarta</h1>
+      <p>Catatan harian lima stasiun pemantau, dari 1 Januari 2010 sampai 28 Februari 2025. Makin tinggi angka ISPU, makin buruk udaranya.</p>
+      <a class="tombol" href="#jelajah">Jelajahi datanya</a>
+    </div>
+    <div class="kabut">
+      <canvas id="kabut" role="img" aria-label="Kabut titik dari 2010 sampai 2025. Makin tinggi dan padat kabutnya, makin tinggi rata-rata ISPU bulan itu. Puncak tertinggi ada di akhir 2012. Tahun 2022 kosong karena tidak ada data."></canvas>
+      <div class="kabut-info" id="kabut-info" hidden></div>
+    </div>
+    <p class="hero-kunci"><span id="kabut-kunci">Tinggi dan kepadatan kabut mengikuti rata-rata ISPU tiap bulan. Titik merah bata menandai bulan dengan rata-rata di atas 100.</span> Ini data historis, bukan pemantauan langsung.</p>
   </header>
 
-  <main>
-    <section class="angka" aria-label="Ringkasan data">
-      <div><strong id="kpi-hari">–</strong><span>catatan harian yang valid</span></div>
-      <div><strong id="kpi-buruk">–</strong><span>di antaranya di atas 100 (Tidak Sehat atau lebih buruk)</span></div>
-      <div><strong id="kpi-stasiun">–</strong><span>stasiun, satu di tiap kota administrasi</span></div>
-    </section>
+  <main id="isi">
     <p id="galat" class="galat" role="alert" hidden></p>
 
-    <section>
-      <h2>Tren dan perbandingan stasiun</h2>
-      <div class="filter">
-        <label>Stasiun <select id="filter-stasiun"><option value="semua">Semua stasiun</option></select></label>
-        <label>Tahun <select id="filter-tahun"><option value="semua">Semua tahun</option></select></label>
-        <button type="button" id="filter-reset">Atur ulang</button>
-      </div>
-      <p id="filter-info" class="filter-info" aria-live="polite"></p>
-      <div class="kisi">
-        <figure class="lebar"><figcaption>Tren ISPU bulanan</figcaption><div class="kanvas"><canvas id="grafik-garis" role="img" aria-label="Grafik garis ISPU bulanan per stasiun"></canvas></div></figure>
-        <figure><figcaption>Rata-rata ISPU per stasiun</figcaption><div class="kanvas"><canvas id="grafik-batang" role="img" aria-label="Grafik batang rata-rata ISPU per stasiun"></canvas></div></figure>
-        <figure><figcaption>Porsi hari per kategori ISPU</figcaption><div class="kanvas"><canvas id="grafik-pie" role="img" aria-label="Grafik donat porsi hari per kategori ISPU"></canvas></div></figure>
-      </div>
-      <details class="tabel">
-        <summary>Lihat angkanya dalam tabel</summary>
-        <div class="gulir">
-          <table>
-            <thead><tr><th scope="col">Stasiun</th><th scope="col">Rata-rata ISPU</th><th scope="col">Hari berdata</th><th scope="col">Hari di atas 100</th></tr></thead>
-            <tbody id="tabel-isi"></tbody>
-          </table>
+    <div id="jelajah">
+      <div class="saring" role="group" aria-label="Filter data">
+        <div class="saring-dalam">
+          <div class="pil" id="pil-stasiun" role="radiogroup" aria-label="Stasiun"></div>
+          <label class="pilih pilih-stasiun"><span>Stasiun</span><select id="filter-stasiun"></select></label>
+          <div class="pilih-tahun">
+            <button type="button" class="langkah" id="tahun-mundur" aria-label="Tahun sebelumnya"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <label class="pilih"><span>Tahun</span><select id="filter-tahun"></select></label>
+            <button type="button" class="langkah" id="tahun-maju" aria-label="Tahun berikutnya"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          </div>
+          <button type="button" class="ulang" id="filter-reset">Atur ulang</button>
         </div>
-      </details>
-    </section>
+      </div>
 
-    <!-- Bagian di bawah terisi otomatis kalau file di folder aset/ sudah ada -->
-    <section>
-      <h2>Peta stasiun</h2>
-      <figure data-aset="aset/03_peta_ispu.png" data-alt="Peta rata-rata ISPU per kota administrasi Jakarta"></figure>
-    </section>
-    <section>
-      <h2>Kata yang paling sering muncul pada hari tidak sehat</h2>
-      <figure data-aset="aset/02_wordcloud.png" data-alt="WordCloud stasiun, polutan, dan bulan pada hari tidak sehat"></figure>
-    </section>
-    <section>
-      <h2>Hubungan antarstasiun dan polutan</h2>
-      <div class="kisi">
-        <figure data-aset="aset/04_jaringan_korelasi.png" data-alt="Jaringan korelasi ISPU antarstasiun"></figure>
-        <figure data-aset="aset/05_jaringan_bipartite.png" data-alt="Jaringan stasiun dan polutan kritis"></figure>
+      <section class="lebar kpi-bagian" aria-labelledby="kpi-judul">
+        <h2 id="kpi-judul" class="kpi-judul">Semua stasiun, 2010–2025</h2>
+        <dl class="kpi">
+          <div class="kpi-utama">
+            <dt>Rata-rata ISPU</dt>
+            <dd><strong id="kpi-rata">–</strong></dd>
+            <dd class="penggaris" id="kpi-penggaris" aria-hidden="true"></dd>
+            <dd class="ket" id="kpi-rata-ket"></dd>
+          </div>
+          <div>
+            <dt>Di atas 100</dt>
+            <dd><strong id="kpi-buruk">–</strong></dd>
+            <dd class="ket" id="kpi-buruk-ket"></dd>
+          </div>
+          <div>
+            <dt>Catatan harian valid</dt>
+            <dd><strong id="kpi-hari">–</strong></dd>
+            <dd class="ket" id="kpi-hari-ket"></dd>
+          </div>
+          <div>
+            <dt>Stasiun berdata</dt>
+            <dd><strong id="kpi-stasiun">–</strong></dd>
+            <dd class="ket" id="kpi-stasiun-ket"></dd>
+          </div>
+        </dl>
+        <p class="status" id="filter-info" aria-live="polite"></p>
+      </section>
+
+      <section class="lebar" id="tren" aria-labelledby="tren-judul">
+        <div class="kepala">
+          <h2 id="tren-judul">Lonjakan polusi berganti stasiun</h2>
+          <p>Rata-rata ISPU bulanan. Garis terputus berarti datanya kurang dari 15 hari pada bulan itu, bukan nol.</p>
+        </div>
+        <div class="kanvas kanvas-tren" data-gambar><canvas id="grafik-garis" role="img" aria-label="Grafik garis ISPU bulanan per stasiun"></canvas></div>
+        <p class="bacaan" id="tren-bacaan"></p>
+      </section>
+
+      <section class="lebar" id="stasiun" aria-labelledby="stasiun-judul">
+        <div class="kepala">
+          <h2 id="stasiun-judul">Pusat kota justru paling rendah</h2>
+          <p id="stasiun-ket"></p>
+        </div>
+        <ol class="peringkat" id="peringkat"></ol>
+      </section>
+
+      <section class="lebar" id="kategori" aria-labelledby="kategori-judul">
+        <div class="kepala">
+          <h2 id="kategori-judul">Sebagian besar hari berkategori Sedang</h2>
+          <p>Yang dihitung adalah catatan harian: satu stasiun pada satu hari. Warna mengikuti kategori resmi ISPU.</p>
+        </div>
+        <div class="kategori-isi">
+          <div class="donat">
+            <div class="kanvas-donat"><canvas id="grafik-pie" role="img" aria-label="Grafik donat porsi hari per kategori ISPU"></canvas><p id="donat-tengah"></p></div>
+          </div>
+          <table class="tabel-kategori">
+            <caption class="sr">Jumlah dan persentase hari per kategori ISPU</caption>
+            <thead><tr><th scope="col">Kategori</th><th scope="col">ISPU</th><th scope="col">Porsi</th><th scope="col">Hari</th></tr></thead>
+            <tbody id="kategori-tabel"></tbody>
+          </table>
+          <div class="tumpuk" id="tumpuk"></div>
+        </div>
+      </section>
+
+      <section class="gelap" id="peta" aria-labelledby="peta-judul">
+        <div class="lebar peta-isi">
+          <div class="peta-gambar">
+            <svg id="peta-svg" viewBox="0 0 680 700" role="group" aria-label="Peta lima kota administrasi Jakarta dengan perkiraan lokasi stasiun"></svg>
+          </div>
+          <div class="peta-panel">
+            <h2 id="peta-judul">Satu stasiun mewakili satu kota</h2>
+            <p>Pilih kota untuk melihat angkanya. Pilihan ini ikut mengubah filter di atas.</p>
+            <div id="peta-rincian" aria-live="polite"></div>
+            <div class="skala" id="peta-skala"></div>
+            <p class="catatan-peta">Lingkaran putus-putus menandai <strong>perkiraan wilayah</strong> stasiun, bukan posisi alat yang persis. Dataset tidak memuat koordinat.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lebar" id="kalender" aria-labelledby="kalender-judul">
+        <div class="kepala">
+          <h2 id="kalender-judul">Pertengahan sampai akhir tahun biasanya lebih buruk</h2>
+          <p id="kalender-ket"></p>
+        </div>
+        <p class="bacaan" id="kalender-bacaan" aria-live="polite"></p>
+        <div class="kalender-bungkus" id="kalender-tabel"></div>
+        <div class="skala" id="kalender-skala"></div>
+      </section>
+
+      <section class="lebar" id="hubungan" aria-labelledby="hubungan-judul">
+        <div class="kepala">
+          <h2 id="hubungan-judul">Kelima stasiun cenderung naik dan turun bersama</h2>
+          <p>Bagian ini tidak mengikuti filter tahun. Pilih rentangnya di sini, karena cara menghitung ISPU berubah pada September 2020.</p>
+          <div class="segmen" id="pilih-periode" role="radiogroup" aria-label="Rentang tahun"></div>
+        </div>
+        <div class="hubungan-isi">
+          <div>
+            <h3>Kemiripan pola harian antarstasiun</h3>
+            <p class="kecil">Korelasi Pearson ISPU harian. Angka 1 berarti naik-turunnya persis sama, 0 berarti tidak ada pola lurus. Pilih satu sel untuk melihat titik datanya.</p>
+            <div id="matriks"></div>
+          </div>
+          <div>
+            <h3 id="sebar-judul">Bundaran HI dan Lubang Buaya</h3>
+            <p class="kecil" id="sebar-ket"></p>
+            <div class="kanvas kanvas-sebar"><canvas id="grafik-sebar" role="img" aria-label="Scatter plot ISPU harian dua stasiun"></canvas></div>
+          </div>
+        </div>
+        <p class="ingat">Korelasi hanya menunjukkan pola yang mirip. Itu bukan bukti bahwa polusi berpindah dari satu stasiun ke stasiun lain.</p>
+        <div class="polutan">
+          <h3>Polutan penyebab hari di atas 100</h3>
+          <p class="kecil">Jumlah hari menurut polutan kritis, yaitu polutan dengan indeks tertinggi hari itu. PM2.5 baru dihitung sejak September 2020, jadi jumlahnya tidak bisa dibandingkan langsung dengan O3.</p>
+          <div id="polutan"></div>
+        </div>
+      </section>
+
+      <section class="lebar" id="tahunan" aria-labelledby="tahunan-judul">
+        <div class="kepala">
+          <h2 id="tahunan-judul">Dari tahun ke tahun</h2>
+          <p id="tahunan-ket"></p>
+        </div>
+        <div class="tahunan-isi">
+          <div class="kanvas kanvas-tahunan"><canvas id="grafik-batang" role="img" aria-label="Grafik batang rata-rata ISPU per tahun"></canvas></div>
+          <div class="perubahan" id="perubahan"></div>
+        </div>
+        <h3>Seberapa lengkap datanya</h3>
+        <p class="kecil">Persentase hari dalam setahun yang punya data. Tahun di bawah 180 hari tidak dihitung rata-ratanya dan diberi garis miring.</p>
+        <div class="cakupan" id="cakupan"></div>
+      </section>
+    </div>
+
+    <section class="temuan-bagian" id="temuan" aria-labelledby="temuan-judul">
+      <div class="lebar">
+        <h2 id="temuan-judul">Yang bisa dibaca dari data ini</h2>
+        <p class="temuan-ket">Semua jawaban dihitung langsung dari dataset saat halaman dibuka, dan tidak berubah mengikuti filter.</p>
+        <div id="daftar-temuan"></div>
       </div>
     </section>
-    <section>
-      <h2>Jelajahi data bulanan</h2>
-      <figure data-aset="aset/bokeh.html" data-alt="Grafik interaktif ISPU bulanan"></figure>
-    </section>
-    <section>
-      <h2>Perubahan dari tahun ke tahun</h2>
-      <figure data-aset="aset/animasi_plotly.html" data-alt="Animasi rata-rata ISPU tahunan per stasiun"></figure>
+
+    <section class="lebar" id="galeri" aria-labelledby="galeri-judul">
+      <div class="kepala">
+        <h2 id="galeri-judul">Visualisasi dari notebook</h2>
+        <p>Hasil asli dari notebook Python kelompok kami, termasuk grafik Bokeh dan animasi Plotly yang bisa dimainkan.</p>
+      </div>
+      <div class="segmen" id="galeri-tab" role="tablist" aria-label="Visualisasi notebook"></div>
+      <figure id="galeri-isi" role="tabpanel" tabindex="0"></figure>
     </section>
 
-    <section class="catatan">
-      <h2>Cara membaca data ini</h2>
-      <ul>
-        <li>Tahun 2022 tidak punya data per stasiun, dan 2025 hanya sampai Februari.</li>
-        <li>PM2.5 baru masuk perhitungan ISPU sejak September 2020. Angka sebelum dan sesudahnya tidak setara.</li>
-        <li>Rata-rata tahunan hanya dihitung kalau ada minimal 180 hari data, dan rata-rata bulanan minimal 15 hari.</li>
-        <li>Titik stasiun di peta adalah perkiraan wilayah, bukan posisi alat yang persis.</li>
-      </ul>
+    <section class="metode-bagian" id="metode" aria-labelledby="metode-judul">
+      <div class="lebar">
+        <h2 id="metode-judul">Cara membaca data ini</h2>
+        <div class="metode-isi">
+          <div>
+            <h3>Kategori ISPU</h3>
+            <p>ISPU (Indeks Standar Pencemar Udara) merangkum beberapa polutan menjadi satu angka tanpa satuan. Indeks harian adalah nilai polutan yang tertinggi hari itu.</p>
+            <ul class="kategori-kunci" id="kategori-kunci"></ul>
+          </div>
+          <dl class="batasan">
+            <div><dt>PM2.5 baru dihitung sejak September 2020</dt><dd>Angka sebelum dan sesudahnya tidak setara. Jangan menyimpulkan udara memburuk atau membaik hanya dari perbandingan itu.</dd></div>
+            <div><dt>2022 tidak punya data per stasiun</dt><dd>Tahun itu selalu tampil kosong. Kami tidak mengisinya dengan perkiraan.</dd></div>
+            <div><dt>2025 hanya Januari dan Februari</dt><dd>Rata-rata tahunannya tidak dihitung.</dd></div>
+            <div><dt>Batas minimal data</dt><dd>Rata-rata tahunan perlu minimal 180 hari data, dan rata-rata bulanan minimal 15 hari.</dd></div>
+            <div><dt>Perbandingan stasiun untuk semua tahun</dt><dd>Hanya memakai 11 tahun yang datanya lengkap di kelima stasiun: 2013–2024 tanpa 2022. Ringkasan di bagian atas memakai semua hari valid, jadi angkanya bisa sedikit berbeda.</dd></div>
+            <div><dt>Lokasi stasiun</dt><dd>Titik di peta adalah perkiraan wilayah, dan satu stasiun mewakili satu kota administrasi.</dd></div>
+          </dl>
+        </div>
+        <div class="sumber">
+          <h3>Sumber</h3>
+          <p>Data ISPU: Satu Data Jakarta (Dinas Lingkungan Hidup DKI Jakarta), via
+            <a href="https://www.kaggle.com/datasets/senadu34/air-quality-index-in-jakarta-2010-2021">Kaggle senadu34</a>.
+            Batas kota: <a href="https://www.geoboundaries.org">geoBoundaries</a> (BPS/OCHA, CC BY 3.0 IGO).
+            Titik stasiun: © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>Data ISPU: Satu Data Jakarta (Dinas Lingkungan Hidup DKI Jakarta), via
-      <a href="https://www.kaggle.com/datasets/senadu34/air-quality-index-in-jakarta-2010-2021">Kaggle senadu34</a>.
-      Batas kota: <a href="https://www.geoboundaries.org">geoBoundaries</a> (BPS/OCHA, CC BY 3.0 IGO).
-      Titik stasiun: © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
-    <p>Kelompok Cihuy, Visualisasi Data CAK4XBB3:
-      Adhyatma Chrysostomos Davu, Raffa Anung El Haqqi, Tristan Satria Perdana Hermawan, Naufal Rafif Hidayat, Ahmad Naufal Ramadhan.</p>
+    <div class="lebar">
+      <p>Kelompok Cihuy, Visualisasi Data CAK4XBB3</p>
+      <p>Adhyatma Chrysostomos Davu, Raffa Anung El Haqqi, Tristan Satria Perdana Hermawan, Naufal Rafif Hidayat, Ahmad Naufal Ramadhan</p>
+    </div>
   </footer>
+  <noscript><p class="galat">Dashboard ini memerlukan JavaScript untuk menampilkan grafik.</p></noscript>
 </body>
 </html>
