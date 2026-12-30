@@ -346,6 +346,18 @@ footer p:first-child { color: #fff; font-weight: 700; }
 .gerak .hidup button[aria-pressed=true]:not(.pola-kosong)::before { animation: cincin 2.6s ease-out infinite; }
 @keyframes cincin { 0% { opacity: .7; transform: none; } 70%, 100% { opacity: 0; transform: scale(1.32, 1.5); } }
 
+/* ---------- Laptop kecil: baris filter dirapatkan, lalu pil diganti daftar pilihan ---------- */
+@media (max-width: 1340px) {
+  .saring-dalam { gap: 12px; }
+  .pil { gap: 0; }
+  .pil button { gap: 6px; padding: 0 8px; font-size: .88rem; }
+  .pilih-tahun { gap: 0; }
+}
+@media (max-width: 1200px) {
+  .pil { display: none; }
+  .pilih-stasiun { display: flex; }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
   .pil { display: none; }

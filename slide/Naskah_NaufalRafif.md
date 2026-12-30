@@ -23,15 +23,17 @@ Pada 2024 kelima stasiun hampir sama, selisihnya hanya sekitar **5 poin**. Tahun
 
 ## Slide 8 — Dashboard web (± 1 menit)
 
-Semua hasil kelompok kami digabung dalam satu **dashboard web**. Grafik utamanya dibuat dengan **Chart.js**: garis untuk tren bulanan, batang untuk perbandingan stasiun, dan donat untuk porsi kategori.
+Semua hasil kelompok kami digabung dalam satu **dashboard web**. Ada empat grafik **Chart.js**: garis untuk tren bulanan, donat untuk porsi kategori, batang untuk perbandingan tahun, dan sebar untuk melihat kemiripan dua stasiun.
 
-*[Buka dashboard: pilih Lubang Buaya, lalu tahun 2021]*
+*[Buka dashboard, gulir ke grafik tren, klik "Putar riwayat" pada kecepatan 2x]*
 
-Satu filter mengubah ketiga grafik sekaligus. Contohnya, kalau saya pilih **Lubang Buaya tahun 2021**, terlihat **35 persen** harinya Tidak Sehat. Padahal kalau semua tahun digabung, hari di atas 100 di stasiun ini hanya 16 persen.
+Tombol **Putar riwayat** menjalankan data dari 2010 bulan demi bulan. Terlihat lonjakannya berpindah: Kelapa Gading pada 2012, lalu Kebon Jeruk pada 2018. Tahun 2022 kosong, jadi tertulis tanpa data.
 
-*[Gulir ke bawah: peta, WordCloud, jaringan, Bokeh, animasi]*
+*[Klik "Berhenti", pilih Lubang Buaya dan tahun 2021, gulir ke bagian Kategori]*
 
-Di bawahnya ada peta, WordCloud, jaringan, grafik Bokeh, dan animasi tadi. Dashboard ini sudah di-deploy ke **Vercel**, jadi bisa dibuka siapa saja lewat link di slide. Batasannya, datanya berhenti di Februari 2025 dan tidak diperbarui otomatis.
+Filter mengubah grafik-grafik itu sekaligus. Contohnya, di **Lubang Buaya tahun 2021**, **35 persen** harinya Tidak Sehat. Padahal kalau semua tahun digabung, hari di atas 100 di stasiun ini hanya 16 persen.
+
+Dashboard ini sudah di-deploy ke **Vercel**, jadi bisa dibuka siapa saja lewat link di slide. Batasannya, datanya berhenti di Februari 2025 dan bukan pemantauan langsung.
 
 Selanjutnya, **Naufal Ramadhan** akan menyampaikan kesimpulan.
 
