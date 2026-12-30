@@ -8,7 +8,9 @@ const Grafik = {
     C.font.size = 13;
     C.color = "#47606f";
     C.maintainAspectRatio = false;
-    C.animation = TANPA_GERAK.matches ? false : { duration: 700, easing: "easeOutQuart" };
+    // Ubah isinya saja. Kalau objeknya diganti, Chart.js kehilangan pengaturan animasi warna lalu macet.
+    if (TANPA_GERAK.matches) C.animation = false;
+    else Object.assign(C.animation, { duration: 700, easing: "easeOutQuart" });
     Object.assign(C.plugins.tooltip, {
       backgroundColor: "#102a3c", padding: 12, cornerRadius: 8, titleFont: { size: 13, weight: 700 }, bodyFont: { size: 13 }, bodySpacing: 5, boxWidth: 9, boxHeight: 9, boxPadding: 6, usePointStyle: true,
     });
