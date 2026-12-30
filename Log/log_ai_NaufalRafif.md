@@ -23,7 +23,7 @@
 - **Tanggal:** 2026-12-30
 - **Tools AI:** Claude (Claude Code, aplikasi desktop)
 - **Bagian yang dibantu:** Animasi Plotly, dashboard Chart.js, deploy Vercel, draf laporan 3.5–3.6, naskah presentasi, slide
-- **Screenshot:** *(TODO Naufal Rafif: simpan sebagai `Screenshot_AI_103012300403_01.png`)*
+- **Screenshot:** [`Screenshot_AI_103012300403_01.png`](Screenshot_AI_103012300403_01.png) sampai [`_11.png`](Screenshot_AI_103012300403_11.png)
 
 **Prompt:**
 ```
@@ -70,7 +70,7 @@ Sudah saya setujui
 - **Tanggal:** 2026-12-30
 - **Tools AI:** Claude (Claude Code, aplikasi desktop)
 - **Bagian yang dibantu:** Desain ulang dashboard web
-- **Screenshot:** *(TODO Naufal Rafif: simpan sebagai `Screenshot_AI_103012300403_02.png`)*
+- **Screenshot:** [`Screenshot_AI_103012300403_11.png`](Screenshot_AI_103012300403_11.png) sampai [`_27.png`](Screenshot_AI_103012300403_27.png)
 
 **Prompt:**
 <details><summary>Prompt lengkap (klik untuk membuka)</summary>
@@ -555,7 +555,7 @@ Commit, push, lalu deploy desain baru; laporan dan slide menyusul
 - **Tanggal:** 2026-12-30
 - **Tools AI:** Claude (Claude Code, aplikasi desktop)
 - **Bagian yang dibantu:** Pemeriksaan dashboard terhadap ketentuan tugas, perbaikan bug
-- **Screenshot:** *(TODO Naufal Rafif: simpan sebagai `Screenshot_AI_103012300403_03.png`)*
+- **Screenshot:** [`Screenshot_AI_103012300403_27.png`](Screenshot_AI_103012300403_27.png) sampai [`_34.png`](Screenshot_AI_103012300403_34.png)
 
 **Prompt:**
 <details><summary>Prompt lengkap (klik untuk membuka)</summary>
@@ -688,7 +688,7 @@ Commit singkat, push, deploy ke Vercel, lalu uji situs publik; dokumen belum dis
 - **Tanggal:** 2026-12-30
 - **Tools AI:** Claude (Claude Code, aplikasi desktop)
 - **Bagian yang dibantu:** Animasi grafik dan fitur Putar riwayat
-- **Screenshot:** *(TODO Naufal Rafif: simpan sebagai `Screenshot_AI_103012300403_04.png`)*
+- **Screenshot:** [`Screenshot_AI_103012300403_35.png`](Screenshot_AI_103012300403_35.png) sampai [`_41.png`](Screenshot_AI_103012300403_41.png)
 
 **Prompt:**
 <details><summary>Prompt lengkap (klik untuk membuka)</summary>
@@ -985,7 +985,7 @@ Commit "add animation", push ke main, deploy, lalu uji situs publik; dokumen bel
 - **Tanggal:** 2026-12-30
 - **Tools AI:** Claude (Claude Code, aplikasi desktop)
 - **Bagian yang dibantu:** Pembaruan dokumen bagian 3.6, perbaikan tombol filter
-- **Screenshot:** *(TODO Naufal Rafif: simpan sebagai `Screenshot_AI_103012300403_05.png`)*
+- **Screenshot:** [`Screenshot_AI_103012300403_42.png`](Screenshot_AI_103012300403_42.png) sampai [`_46.png`](Screenshot_AI_103012300403_46.png)
 
 **Prompt:**
 ```
