@@ -31,7 +31,7 @@ const Hero = {
     };
 
     const gambar = (kini) => {
-      const t = kini / 1000, masuk = TANPA_GERAK.matches ? 1 : Math.min(1, (kini - lahir) / 2200);
+      const t = kini / 1000, masuk = Gerak.diam() ? 1 : Math.min(1, (kini - lahir) / 2200);
       ctx.clearRect(0, 0, L, T);
       const dasar = T - KAKI;
       for (const warna of [0, 1]) {
@@ -40,7 +40,7 @@ const Hero = {
           if ((nilai[p.i] > 100) !== Boolean(warna)) continue;
           // kabut naik dari kiri ke kanan saat halaman dibuka
           const m = Math.max(0, Math.min(1, masuk * 1.8 - (p.i / N) * 0.8)), naik = 1 - (1 - m) ** 3;
-          const goyang = TANPA_GERAK.matches ? 0 : Math.sin(t * p.laju + p.fase);
+          const goyang = Gerak.diam() ? 0 : Math.sin(t * p.laju + p.fase);
           ctx.globalAlpha = (sorot < 0 ? 0.5 : p.i === sorot ? 1 : 0.28) * m;
           ctx.beginPath();
           ctx.arc(p.x + goyang * 3, dasar - p.h * naik - goyang * 2.4, p.r, 0, 6.283);
@@ -69,7 +69,7 @@ const Hero = {
       bingkai = 0;
       if (!tampak || document.hidden) return;
       if (kini - terakhir > 32) { terakhir = kini; gambar(kini); }   // sekitar 30 fps
-      if (!TANPA_GERAK.matches) bingkai = requestAnimationFrame(putar);
+      if (!Gerak.diam()) bingkai = requestAnimationFrame(putar);
     };
     const jalan = () => { if (!bingkai) bingkai = requestAnimationFrame(putar); };
 
@@ -84,13 +84,14 @@ const Hero = {
         const w = info.offsetWidth, atas = T - KAKI - (v === null ? tinggi(62) : tinggi(v)) - 52;
         info.style.transform = `translate(${Math.max(8, Math.min(L - w - 8, px - w / 2))}px, ${Math.max(0, atas)}px)`;
       }
-      if (TANPA_GERAK.matches) gambar(performance.now());
+      if (Gerak.diam()) gambar(performance.now());
     };
     kanvas.addEventListener("pointermove", tunjuk);
     kanvas.addEventListener("pointerdown", tunjuk);
-    kanvas.addEventListener("pointerleave", () => { sorot = -1; info.hidden = true; if (TANPA_GERAK.matches) gambar(performance.now()); });
+    kanvas.addEventListener("pointerleave", () => { sorot = -1; info.hidden = true; if (Gerak.diam()) gambar(performance.now()); });
     new IntersectionObserver((e) => { tampak = e[0].isIntersecting; if (tampak) jalan(); }).observe(kanvas);
     document.addEventListener("visibilitychange", jalan);
+    document.addEventListener("gerak", jalan);
     new ResizeObserver(susun).observe(wadah);
     document.fonts?.ready.then(() => gambar(performance.now()));
   },

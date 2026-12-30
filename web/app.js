@@ -20,6 +20,8 @@ function terapkanFilter() {
 
   Panel.kpi(stasiun, tahun);
   const puncak = Grafik.perbaruiGaris(stasiun, tahun)[0];
+  Putar.atur(stasiun, tahun);
+  Jelajah.atur(stasiun, tahun);
   $("tren-judul").textContent = stasiun === SEMUA && tahun === SEMUA ? "Lonjakan polusi berganti stasiun" : `Tren bulanan ${stasiun === SEMUA ? "kelima stasiun" : stasiun}, ${Panel.namaTahun(tahun)}`;
   $("tren-bacaan").innerHTML = puncak
     ? `Rata-rata bulanan tertinggi pada pilihan ini: <strong>${satuDesimal.format(puncak.nilai)} di ${puncak.stasiun}, ${Bantu.bulan(Data.d.bulan[puncak.i])}</strong>.` : "Tidak ada bulan dengan minimal 15 hari data pada pilihan ini.";
@@ -107,6 +109,19 @@ function siapkanGulir() {
     el.classList.add("tampak");
     setTimeout(() => el.classList.add("selesai"), 1800); // grafik pasti terlihat walau animasinya tertahan browser
   }, 0));
+  // Donat dan batang baru tumbuh saat terlihat, bukan saat halaman dimuat
+  document.querySelectorAll("[data-masuk]").forEach((el) => Bantu.saatTampak(el, () => {
+    el.classList.add("tampak");
+    Grafik.masuk(el.dataset.masuk);
+  }, 0.25));
+  Bantu.saatTampak($("kalender-tabel"), () => {
+    $("kalender-tabel").classList.add("tampak");
+    setTimeout(() => $("kalender-tabel").classList.add("selesai"), 1400);
+  }, 0.1);
+  // Baris tabel kategori dan potongan donat saling menyorot
+  const tabel = $("kategori-tabel"), sorot = (i) => { Grafik.pie.setActiveElements(i < 0 ? [] : [{ datasetIndex: 0, index: i }]); Grafik.pie.update("active"); };
+  tabel.addEventListener("pointerover", (e) => sorot([...tabel.children].indexOf(e.target.closest("tr"))));
+  tabel.addEventListener("pointerleave", () => sorot(-1));
   Bantu.saatTampak($("peringkat"), () => { $("peringkat")._tampak = true; Panel.peringkat(pilihan.stasiun, pilihan.tahun); });
   Bantu.saatTampak($("kpi-judul"), () => {
     const k = Data.ringkas(pilihan.stasiun, pilihan.tahun);
@@ -134,12 +149,14 @@ async function mulai() {
     Panel.siapkanPeta((s) => ubah({ stasiun: pilihan.stasiun === s ? SEMUA : s }));
     Panel.kunciKategori();
     Grafik.siapkan();
+    Putar.siapkan();
     siapkanFilter();
     siapkanHubungan();
     siapkanGaleri();
     terapkanFilter();
     Panel.temuan((bagian, p) => { ubah({ stasiun: SEMUA, tahun: SEMUA, ...p }); $(bagian).scrollIntoView(); });
     siapkanGulir();
+    Gerak.siapkan();
     // Tata letak HP dan desktop berbeda pada beberapa grafik
     matchMedia("(max-width: 759px)").addEventListener("change", () => { $("kalender-tabel").replaceChildren(); terapkanFilter(); Panel.polutan(pilihan.periode); });
   } catch (e) {

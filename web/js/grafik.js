@@ -15,10 +15,27 @@ const Grafik = {
       backgroundColor: "#102a3c", padding: 12, cornerRadius: 8, titleFont: { size: 13, weight: 700 }, bodyFont: { size: 13 }, bodySpacing: 5, boxWidth: 9, boxHeight: 9, boxPadding: 6, usePointStyle: true,
     });
     C.plugins.legend.display = false;
+    // Di layar sempit beberapa bulan berada di bawah satu sentuhan. Ambil satu bulan terdekat saja, supaya tooltip tidak mencampur bulan.
+    const mode = Chart.Interaction.modes;
+    mode.bulan = (g, e, opsi, akhir) => {
+      const kena = mode.x(g, e, opsi, akhir), px = Chart.helpers.getRelativePosition(e, g).x;
+      const dekat = kena.reduce((a, b) => (!a || Math.abs(b.element.x - px) < Math.abs(a.element.x - px) ? b : a), null);
+      return kena.filter((k) => k.index === dekat.index);
+    };
     this.garis = this.buatGaris();
     this.pie = this.buatPie();
     this.batang = this.buatBatang();
   },
+
+  // Animasi masuk: grafik kembali ke posisi awal lalu tumbuh ke nilai sebenarnya, bergiliran per item
+  masuk(nama) {
+    const g = this[nama];
+    if (Gerak.diam()) return;
+    g.$masuk = true;
+    g.reset(); g.update();
+    g.$masuk = false;
+  },
+  giliran: (c) => (c.chart.$masuk && c.type === "data" ? c.dataIndex * 45 : 0),
 
   arsir(ctx) {
     const k = document.createElement("canvas"); k.width = k.height = 8;
@@ -81,14 +98,18 @@ const Grafik = {
         if (pm > a.left && pm < a.right) { ctx.textAlign = "right"; tulis(kecil ? "PM2.5 dihitung" : "PM2.5 mulai dihitung, Sep 2020", pm - 6, kecil ? a.bottom - 18 : a.top + 6, "#0b6e78"); }
         // puncak
         huruf(700, 12); ctx.textBaseline = "bottom";
+        g.$kotakPuncak = [];
         (g.$puncak ?? []).forEach((p) => {
           const px = x.getPixelForValue(p.i), py = y.getPixelForValue(p.nilai);
           ctx.beginPath(); ctx.arc(px, py, 4.5, 0, 7); ctx.fillStyle = d.warna[p.stasiun]; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
           const teks = `${p.stasiun} ${satuDesimal.format(p.nilai)}`, w = ctx.measureText(teks).width / 2;
           ctx.textAlign = "center";
-          tulis(teks, Math.max(a.left + w + 4, Math.min(a.right - w - 4, px)), py - 9);
+          const tx = Math.max(a.left + w + 4, Math.min(a.right - w - 4, px));
+          tulis(teks, tx, py - 9);
+          g.$kotakPuncak.push({ x: tx - w - 4, y: py - 26, w: 2 * w + 8, h: 18 });
         });
         ctx.restore();
+        Putar.sejajarkan(g);
       },
     };
     return new Chart($("grafik-garis"), {
@@ -102,7 +123,7 @@ const Grafik = {
       options: {
         parsing: false, normalized: true,
         layout: { padding: () => ({ right: this.sempit() ? 0 : 128 }) },
-        interaction: { mode: "x", intersect: false, axis: "x" },
+        interaction: { mode: "bulan", intersect: false, axis: "x" },
         scales: {
           x: { type: "linear", min: 0, max: N - 1, grid: { display: false }, border: { color: "#102a3c" }, ticks: { maxRotation: 0, autoSkip: false } },
           y: { min: 0, max: 250, border: { display: false }, grid: { color: "rgba(16,42,60,.07)" }, ticks: { stepSize: 50 }, title: { display: true, text: "Rata-rata ISPU bulanan" } },
@@ -143,6 +164,7 @@ const Grafik = {
       s.borderColor = redup ? "rgba(120,142,154,.34)" : d.warna[s.label];
       s.borderWidth = redup ? 1.3 : s.label === stasiun ? 3 : 2;
       s.pointRadius = tahun === SEMUA || redup ? 0 : 4;
+      s.pointHitRadius = tahun === SEMUA ? 8 : 40; // tooltip muncul tanpa harus tepat di titik
       s.order = redup ? 2 : 1;
     });
     g.update();
@@ -156,6 +178,7 @@ const Grafik = {
       type: "doughnut",
       data: { labels: d.kategori, datasets: [{ data: [], backgroundColor: d.kategori.map((k) => d.warna_kategori[k]), borderColor: "#f6f9fa", borderWidth: 3, hoverOffset: 6 }] },
       options: {
+        animation: { delay: this.giliran },
         cutout: "66%", layout: { padding: 6 },
         plugins: { tooltip: { callbacks: { label: (i) => ` ${bulatkan.format(i.parsed)} hari (${Bantu.persen(i.parsed, i.dataset.data.reduce((a, b) => a + b, 0))})` } } },
       },
@@ -195,7 +218,8 @@ const Grafik = {
         ctx.fillStyle = "#102a3c"; ctx.strokeStyle = "#f6f9fa"; ctx.lineWidth = 5; ctx.lineJoin = "round";
         v.forEach((n, i) => {
           if (n === null) return;
-          const pos = kat.getPixelForValue(i), ujung = nil.getPixelForValue(n);
+          const pos = kat.getPixelForValue(i), e = g.getDatasetMeta(0).data[i], letak = mendatar ? e?.x : e?.y;
+          const ujung = Number.isFinite(letak) ? letak : nil.getPixelForValue(n); // angka ikut naik bersama batangnya
           const teks = mendatar || lebar > 34 ? satuDesimal.format(n) : bulatkan.format(n);
           const [tx, ty] = mendatar ? [ujung + 7, pos + 1] : [pos, ujung - 5];
           ctx.textAlign = mendatar ? "left" : "center"; ctx.textBaseline = mendatar ? "middle" : "bottom";
@@ -211,6 +235,7 @@ const Grafik = {
       type: "bar",
       data: { labels: Data.tahun, datasets: [{ data: [], borderRadius: 5, borderSkipped: "start", categoryPercentage: 0.9, barPercentage: 0.8 }] },
       options: {
+        animation: { delay: this.giliran },
         indexAxis: this._mendatar ? "y" : "x",
         scales: this._mendatar ? { x: nilai, y: kategori } : { x: kategori, y: nilai },
         plugins: { tooltip: { callbacks: {
@@ -253,16 +278,25 @@ const Grafik = {
         type: "scatter",
         data: { datasets: [{ data: [], backgroundColor: "rgba(11,110,120,.2)", pointRadius: 2.4, pointHoverRadius: 6, pointHoverBackgroundColor: "#b5472f" }] },
         options: {
-          animation: false, parsing: false, normalized: true,
+          animation: TANPA_GERAK.matches ? false : { duration: 0 }, transitions: { active: { animation: { duration: 220 } } },
+          parsing: false, normalized: true,
           scales: Object.fromEntries(["x", "y"].map((s) => [s, { min: 0, max: 350, grid: { color: "rgba(16,42,60,.07)" }, border: { display: false }, ticks: { stepSize: 100, includeBounds: false }, title: { display: true, text: "" } }])),
           plugins: { tooltip: { displayColors: false, filter: (_, i) => i === 0, callbacks: { label: (i) => `ISPU ${i.parsed.x} dan ${i.parsed.y} pada hari yang sama` } } },
         },
+        // Titik terbuka dari pojok nol ke luar. $buka dijalankan oleh gerak.js.
+        plugins: [{
+          id: "buka",
+          beforeDatasetsDraw: ({ ctx, chartArea: a, $buka: p }) => { ctx.save(); if (p < 1) { ctx.beginPath(); ctx.arc(a.left, a.bottom, Math.hypot(a.width, a.height) * Gerak.halus(p), 0, 7); ctx.clip(); } },
+          afterDatasetsDraw: ({ ctx }) => ctx.restore(),
+        }],
       });
     }
     this.sebar.options.scales.x.title.text = `ISPU harian ${a}`;
     this.sebar.options.scales.y.title.text = `ISPU harian ${b}`;
     this.sebar.data.datasets[0].data = titik;
+    this.sebar.$buka = Gerak.diam() ? 1 : 0;
     this.sebar.update();
+    Gerak.bangun();
     return titik.length;
   },
 };

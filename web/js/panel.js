@@ -56,18 +56,23 @@ const Panel = {
       jalur.style.setProperty("--batas", `${(100 / maks) * 100}%`);
       if (v === null) {
         jalur.innerHTML = `<div class="hampa">${k.hari ? `Tidak dihitung, hanya ${bulatkan.format(k.hari)} hari data` : "Tidak ada data"}</div>`;
+        el.dataset.tanda = "";
       } else {
         if (!jalur.querySelector(".batang")) { jalur.innerHTML = '<div class="batang"></div><div class="nilai"><span></span><em></em></div>'; void jalur.offsetWidth; }
         const tanda = ada.length < 2 ? "" : s === ada[0].s ? "Tertinggi" : s === rendah.s ? "Terendah" : "";
         jalur.querySelector(".batang").style.width = jalur.querySelector(".nilai").style.left = wadah._tampak ? `${(v / maks) * 100}%` : "0";
         Bantu.hitungKe(jalur.querySelector(".nilai span"), v, (x) => satuDesimal.format(x));
         jalur.querySelector("em").textContent = tanda;
+        el.dataset.tanda = tanda;
       }
       el.querySelector(".rinci").innerHTML = k.hari
         ? `<b>${bulatkan.format(k.buruk)} hari</b> di atas 100 (${Bantu.persen(k.buruk, k.hari)})<br>dari ${bulatkan.format(k.hari)} hari berdata${tahun === SEMUA ? ", semua tahun" : ""}` : "Tidak ada hari berdata";
       wadah.append(el);
     });
-    if (!TANPA_GERAK.matches && wadah._tampak) for (const [s, el] of li) {
+    if (wadah._tampak) this.geserBaris(li, lama);
+  },
+  geserBaris(baris, lama) {
+    if (!TANPA_GERAK.matches) for (const [s, el] of baris) {
       const geser = lama.get(s) - el.offsetTop;
       if (geser) el.animate([{ transform: `translateY(${geser}px)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.22,.7,.2,1)" });
     }
@@ -118,7 +123,7 @@ const Panel = {
         const l = Data.r.lokasi[b.stasiun], x = px(l.lon), y = py(l.lat);
         const jalur = b.poligon.map((p) => "M" + p.map(([a, c]) => `${px(a).toFixed(1)} ${py(c).toFixed(1)}`).join("L") + "Z").join("");
         return `<g class="kota-g" data-stasiun="${b.stasiun}" role="button" tabindex="0">
-          <path class="kota" d="${jalur}"/><circle class="halo" cx="${x}" cy="${y}" r="26"/>
+          <path class="kota" d="${jalur}"/><circle class="denyut" cx="${x}" cy="${y}" r="11" stroke="${Data.d.warna[b.stasiun]}"/><circle class="halo" cx="${x}" cy="${y}" r="26"/>
           <circle class="titik" cx="${x}" cy="${y}" r="9" fill="${Data.d.warna[b.stasiun]}"/></g>`;
       }).join("") + '<path id="peta-sorot"/>' +
       // Tulisan digambar paling atas supaya tidak tertutup kota sebelahnya
@@ -138,6 +143,7 @@ const Panel = {
       const s = g.dataset.stasiun, v = Data.rataBanding(s, tahun), pilih = s === stasiun;
       g.setAttribute("aria-pressed", pilih);
       g.setAttribute("aria-label", `${Data.r.lokasi[s].kota}, stasiun ${s}: ${v === null ? "data tidak cukup" : "rata-rata ISPU " + satuDesimal.format(v)}`);
+      g.classList.toggle("kosong", v === null);
       g.querySelector(".kota").style.fill = v === null ? "url(#pola)" : Bantu.warnaRata(v).w;
       g.querySelector(".halo").setAttribute("r", pilih ? 34 : 24);
       g.querySelector(".titik").setAttribute("r", pilih ? 13 : 9);
@@ -174,7 +180,7 @@ const Panel = {
     if (!wadah.firstChild) {
       wadah.innerHTML = `<table class="kalender-tabel"><caption class="sr">Rata-rata ISPU per bulan dan tahun</caption>
         <thead><tr><th scope="col"><span class="sr">Tahun</span></th>${NAMA_BULAN.map((b) => `<th scope="col"><abbr title="${b}" style="text-decoration:none">${Grafik.sempit() ? b[0] : b.slice(0, 3)}</abbr></th>`).join("")}</tr></thead>
-        <tbody>${Data.tahun.map((t, y) => `<tr data-tahun="${t}"><th scope="row">${t}</th>${NAMA_BULAN.map((_, m) => `<td><button type="button" data-i="${y * 12 + m}" tabindex="-1"></button></td>`).join("")}</tr>`).join("")}</tbody>
+        <tbody>${Data.tahun.map((t, y) => `<tr data-tahun="${t}"><th scope="row">${t}</th>${NAMA_BULAN.map((_, m) => `<td><button type="button" data-i="${y * 12 + m}" style="--n:${y + m}" tabindex="-1"></button></td>`).join("")}</tr>`).join("")}</tbody>
         <tfoot><tr><th scope="row">Rata</th>${NAMA_BULAN.map((_, m) => `<td><button type="button" data-m="${m}" tabindex="-1"></button></td>`).join("")}</tr></tfoot></table>`;
       const semua = [...wadah.querySelectorAll("button")];
       semua[0].tabIndex = 0;
@@ -271,10 +277,25 @@ const Panel = {
     };
     const baris = Data.stasiun.map((s) => ({ s, h: hitung(s) })).map((b) => ({ ...b, n: Object.values(b.h).reduce((a, c) => a + c, 0) })).sort((a, b) => b.n - a.n);
     const maks = Math.max(...baris.map((b) => b.n)), W = this.WARNA_POLUTAN;
-    $("polutan").innerHTML = `<div class="polutan-kunci">${kelompok.map((k) => `<span><i class="kotak" style="--w:${W[k][0]}"></i>${k === "Lainnya" ? "Lainnya (SO2, CO, NO2)" : k}</span>`).join("")}</div>` +
-      baris.map(({ s, h, n }) => `<div class="tumpuk-baris"><span>${s}</span><div class="tumpuk-bar" role="img" aria-label="${s}: ${kelompok.map((k) => `${k} ${h[k]} hari`).join(", ")}">
-        ${kelompok.map((k) => h[k] ? `<i style="--w:${W[k][0]};--t:${W[k][1]};--l:${(h[k] / maks) * 88}%" title="${k}: ${h[k]} hari">${h[k] / maks > (Grafik.sempit() ? 0.12 : 0.05) ? bulatkan.format(h[k]) : ""}</i>` : "").join("")}
-        <span style="padding-left:8px;align-self:center;font-weight:700">${bulatkan.format(n)}</span></div></div>`).join("");
+    const wadah = $("polutan");
+    if (!wadah.children.length) wadah.innerHTML = `<div class="polutan-kunci">${kelompok.map((k) => `<span><i class="kotak" style="--w:${W[k][0]}"></i>${k === "Lainnya" ? "Lainnya (SO2, CO, NO2)" : k}</span>`).join("")}</div>` +
+      baris.map(({ s }) => `<div class="tumpuk-baris" data-stasiun="${s}"><span>${s}</span><div class="tumpuk-bar" role="img">${kelompok.map((k) => `<i style="--w:${W[k][0]};--t:${W[k][1]};--l:0%"></i>`).join("")}<span class="jumlah"></span></div></div>`).join("");
+    // Baris dan potongannya dipertahankan, jadi lebar dan urutannya bergeser halus ke nilai baru
+    const el = new Map([...wadah.querySelectorAll(".tumpuk-baris")].map((x) => [x.dataset.stasiun, x])), lama = new Map([...el].map(([s, x]) => [s, x.offsetTop]));
+    baris.forEach(({ s, h, n }) => {
+      const x = el.get(s), bar = x.children[1];
+      bar.setAttribute("aria-label", `${s}: ${kelompok.map((k) => `${k} ${h[k]} hari`).join(", ")}`);
+      kelompok.forEach((k, i) => {
+        const seg = bar.children[i];
+        seg.style.setProperty("--l", `${(h[k] / maks) * 88}%`);
+        seg.style.display = h[k] ? "" : "none";
+        seg.title = `${k}: ${h[k]} hari`;
+        seg.textContent = h[k] / maks > (Grafik.sempit() ? 0.12 : 0.05) ? bulatkan.format(h[k]) : "";
+      });
+      bar.lastElementChild.textContent = bulatkan.format(n);
+      wadah.append(x);
+    });
+    this.geserBaris(el, lama);
   },
 
   // ---------- Tahunan ----------

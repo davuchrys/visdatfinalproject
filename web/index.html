@@ -10,16 +10,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <!-- Naikkan angka ?v= setiap CSS atau JS berubah, supaya browser tidak memakai file lama -->
+  <link rel="stylesheet" href="style.css?v=5">
   <script>document.documentElement.classList.add("js")</script>
   <!-- Chart.js dari CDN, tidak perlu install -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
-  <script src="js/data.js" defer></script>
-  <script src="js/bantu.js" defer></script>
-  <script src="js/hero.js" defer></script>
-  <script src="js/grafik.js" defer></script>
-  <script src="js/panel.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="js/data.js?v=5" defer></script>
+  <script src="js/bantu.js?v=5" defer></script>
+  <script src="js/gerak.js?v=5" defer></script>
+  <script src="js/putar.js?v=5" defer></script>
+  <script src="js/hero.js?v=5" defer></script>
+  <script src="js/grafik.js?v=5" defer></script>
+  <script src="js/panel.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <a class="lewati" href="#isi">Langsung ke isi</a>
@@ -105,6 +108,18 @@
           <p>Rata-rata ISPU bulanan. Garis terputus berarti datanya kurang dari 15 hari pada bulan itu, bukan nol.</p>
         </div>
         <div class="kanvas kanvas-tren" data-gambar><canvas id="grafik-garis" role="img" aria-label="Grafik garis ISPU bulanan per stasiun"></canvas></div>
+        <div class="putar" role="group" aria-label="Putar riwayat rata-rata ISPU bulanan">
+          <input type="range" class="putar-waktu" id="putar-waktu" step="1" aria-label="Bulan yang ditampilkan">
+          <div class="putar-baris">
+            <button type="button" class="putar-main" id="putar-main"></button>
+            <button type="button" class="langkah putar-ikon" id="putar-ulang" aria-label="Ulangi dari awal" title="Ulangi dari awal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.6A5.4 5.4 0 1 0 13.4 8h-1.8A3.6 3.6 0 1 1 8 4.4v2.4L12 3.5 8 .2z"/></svg></button>
+            <button type="button" class="langkah putar-ikon" id="putar-henti" aria-label="Berhenti dan tampilkan seluruh grafik" title="Berhenti"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg></button>
+            <div class="segmen putar-laju" id="putar-laju" role="radiogroup" aria-label="Kecepatan"></div>
+            <p class="putar-tanggal" id="putar-tanggal"></p>
+            <button type="button" class="ulang" id="gerak-saklar"></button>
+          </div>
+          <ul class="putar-nilai" id="putar-nilai"></ul>
+        </div>
         <p class="bacaan" id="tren-bacaan"></p>
       </section>
 
@@ -123,7 +138,7 @@
         </div>
         <div class="kategori-isi">
           <div class="donat">
-            <div class="kanvas-donat"><canvas id="grafik-pie" role="img" aria-label="Grafik donat porsi hari per kategori ISPU"></canvas><p id="donat-tengah"></p></div>
+            <div class="kanvas-donat" data-masuk="pie"><canvas id="grafik-pie" role="img" aria-label="Grafik donat porsi hari per kategori ISPU"></canvas><p id="donat-tengah"></p></div>
           </div>
           <table class="tabel-kategori">
             <caption class="sr">Jumlah dan persentase hari per kategori ISPU</caption>
@@ -191,7 +206,7 @@
           <p id="tahunan-ket"></p>
         </div>
         <div class="tahunan-isi">
-          <div class="kanvas kanvas-tahunan"><canvas id="grafik-batang" role="img" aria-label="Grafik batang rata-rata ISPU per tahun"></canvas></div>
+          <div class="kanvas kanvas-tahunan" data-masuk="batang"><canvas id="grafik-batang" role="img" aria-label="Grafik batang rata-rata ISPU per tahun"></canvas></div>
           <div class="perubahan" id="perubahan"></div>
         </div>
         <h3>Seberapa lengkap datanya</h3>

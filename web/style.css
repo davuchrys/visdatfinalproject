@@ -276,6 +276,76 @@ footer p:first-child { color: #fff; font-weight: 700; }
 
 /* ---------- Muncul saat digulir (hanya kepala bagian; isi grafik punya animasinya sendiri) ---------- */
 
+/* ---------- Gerak halus. html.gerak = efek menyala, .hidup = bagian sedang terlihat ---------- */
+.lapis { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.js [data-masuk] canvas { opacity: 0; }
+.js [data-masuk].tampak canvas { opacity: 1; transition: opacity .3s; }
+
+.putar { margin-top: 6px; }
+.putar-waktu { display: block; height: 28px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.putar-waktu::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--teal) var(--p, 0%), var(--garis) var(--p, 0%)); }
+.putar-waktu::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--teal) var(--p, 0%), var(--garis) var(--p, 0%)); }
+.putar-waktu::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; appearance: none; background: var(--teal); border: 3px solid var(--putih); border-radius: 50%; box-shadow: 0 0 0 1px var(--teal); }
+.putar-waktu::-moz-range-thumb { width: 14px; height: 14px; background: var(--teal); border: 3px solid var(--putih); border-radius: 50%; box-shadow: 0 0 0 1px var(--teal); }
+.putar-waktu:disabled { opacity: .4; cursor: default; }
+.putar-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 8px; }
+.putar-main { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 156px; min-height: 40px; padding: 0 18px; font-size: .92rem; font-weight: 600; color: #fff; background: var(--tinta); border: 0; border-radius: 999px; cursor: pointer; transition: background .25s, transform .25s var(--lengkung); }
+.putar-main:hover:not(:disabled) { background: var(--teal); }
+.putar-main:active { transform: scale(.97); }
+.putar-main:disabled { opacity: .4; cursor: default; }
+.putar-main svg { width: 14px; fill: currentColor; }
+.putar .putar-ikon { display: grid; }
+.putar-ikon svg { fill: currentColor; stroke: none; }
+.putar-laju button { min-height: 32px; padding: 0 12px; font-size: .86rem; }
+.putar-tanggal { margin-left: 10px; font-size: .95rem; color: var(--tinta-2); }
+.putar-tanggal strong { font-size: 1.12rem; color: var(--tinta); }
+#gerak-saklar { margin-left: auto; font-size: .86rem; }
+.putar-nilai { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 12px; font-size: .92rem; }
+.putar-nilai li { display: flex; align-items: center; gap: 8px; transition: opacity .35s; }
+.putar-nilai li.redup { opacity: .45; }
+.putar-nilai i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--w); transition: transform .3s var(--lengkung); }
+.putar-nilai .unggul i { transform: scale(1.5); }
+.putar-nilai b { min-width: 2.9em; }
+.putar-nilai b:empty { display: none; }
+
+/* Kilau batang HTML: hanya cahaya yang bergerak, panjang batang tetap sesuai datanya */
+.batang { overflow: hidden; }
+.batang::after, .tumpuk-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 38%, rgb(255 255 255 / .42) 56%, transparent 62%); transform: translateX(-110%); pointer-events: none; }
+.tumpuk-bar { position: relative; }
+.tumpuk-bar::after { background: linear-gradient(90deg, transparent 40%, rgb(255 255 255 / .26) 56%, transparent 62%); }
+.gerak .hidup .batang::after { animation: kilau 5.5s var(--lengkung) infinite; }
+.gerak .hidup .tumpuk-bar::after { animation: kilau 8s var(--lengkung) infinite; }
+.gerak .hidup li:nth-child(2) .batang::after, .gerak .hidup .tumpuk-baris:nth-child(3) .tumpuk-bar::after { animation-delay: .3s; }
+.gerak .hidup li:nth-child(3) .batang::after, .gerak .hidup .tumpuk-baris:nth-child(4) .tumpuk-bar::after { animation-delay: .6s; }
+.gerak .hidup li:nth-child(4) .batang::after, .gerak .hidup .tumpuk-baris:nth-child(5) .tumpuk-bar::after { animation-delay: .9s; }
+.gerak .hidup li:nth-child(5) .batang::after, .gerak .hidup .tumpuk-baris:nth-child(6) .tumpuk-bar::after { animation-delay: 1.2s; }
+.gerak .hidup .redup .batang::after, .gerak .hidup .redup .tumpuk-bar::after { animation: none; }
+@keyframes kilau { 0% { transform: translateX(-70%); } 45%, 100% { transform: translateX(70%); } }
+.gerak .hidup [data-tanda=Tertinggi] .batang, .gerak .hidup [data-tanda=Terendah] .batang { animation: pendar 3.4s ease-in-out infinite; }
+@keyframes pendar { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--w) 26%, transparent); } }
+#polutan .jumlah { align-self: center; padding-left: 8px; font-weight: 700; }
+.tabel-kategori tbody tr { transition: background .25s; }
+.tabel-kategori tbody tr:hover { background: var(--kabut); }
+
+/* Peta: denyut di titik stasiun yang punya nilai. Iramanya sama, bukan tanda data langsung. */
+.kota-g .denyut { fill: none; stroke-width: 3; opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+.gerak .hidup .kota-g:not(.kosong) .denyut { animation: denyut 3.4s ease-out infinite; }
+.gerak .hidup .kota-g:nth-of-type(2n) .denyut { animation-delay: .7s; }
+.gerak .hidup .kota-g:nth-of-type(3n) .denyut { animation-delay: 1.4s; }
+@keyframes denyut { 0% { opacity: .95; transform: scale(.9); } 75%, 100% { opacity: 0; transform: scale(3.4); } }
+
+/* Kalender dan matriks */
+.kalender-tabel tbody button { transition: background .5s calc(var(--n) * 12ms), color .3s calc(var(--n) * 12ms), transform .2s var(--lengkung), opacity .35s; }
+.js #kalender-tabel:not(.tampak) tbody button { opacity: 0; }
+.js #kalender-tabel.tampak:not(.selesai) tbody button { animation: sel-masuk .55s calc(var(--n) * 28ms) var(--lengkung) backwards; }
+.js #kalender-tabel.tampak:not(.selesai) tbody button.pola-kosong { animation-name: sel-pudar; }
+@keyframes sel-masuk { from { opacity: 0; transform: scale(.4); } }
+@keyframes sel-pudar { from { opacity: 0; } }
+.kalender-tabel button[aria-pressed=true]::before, .matriks button[aria-pressed=true]::before { content: ""; position: absolute; inset: -2px; border: 2px solid var(--tinta); border-radius: inherit; opacity: 0; pointer-events: none; }
+.matriks button { position: relative; }
+.gerak .hidup button[aria-pressed=true]:not(.pola-kosong)::before { animation: cincin 2.6s ease-out infinite; }
+@keyframes cincin { 0% { opacity: .7; transform: none; } 70%, 100% { opacity: 0; transform: scale(1.32, 1.5); } }
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
   .pil { display: none; }
@@ -346,6 +416,16 @@ footer p:first-child { color: #fff; font-weight: 700; }
   .kalender-tabel th { font-size: .75rem; }
   .kalender-tabel button { height: 30px; font-size: 0; }
   .hubungan-isi { grid-template-columns: 1fr; }
+  .putar-baris { gap: 8px 4px; }
+  .putar-main { min-width: 0; min-height: 44px; padding: 0 14px; font-size: .88rem; }
+  .putar .putar-ikon { width: 36px; height: 44px; }
+  .putar-laju { margin-left: auto; }
+  .putar-laju button { min-height: 38px; padding: 0 6px; }
+  .putar .segmen { flex-wrap: nowrap; }
+  .putar-tanggal { order: 1; width: 100%; margin: 2px 0 0; }
+  #gerak-saklar { order: 3; margin: 0; }
+  .putar-nilai { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; font-size: .86rem; }
+  .putar-nilai li { gap: 6px; white-space: nowrap; }
   .matriks th { font-size: .66rem; padding: 2px 0; letter-spacing: -.01em; }
   .tabel-kategori th, .tabel-kategori td { padding-left: 8px; font-size: .92rem; }
   .tabel-kategori td { white-space: nowrap; }
@@ -364,9 +444,12 @@ footer p:first-child { color: #fff; font-weight: 700; }
   #galeri-isi { padding: 10px; min-height: 300px; }
 }
 
+@media (max-width: 350px) { .putar-nilai { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-gambar] canvas { clip-path: none; }
+  .js [data-masuk] canvas, .js #kalender-tabel:not(.tampak) tbody button { opacity: 1; }
 }
-@media print { .js [data-gambar] canvas { clip-path: none; } .nav, .saring, .kabut { display: none; } }
+@media print { .js [data-masuk] canvas, .js #kalender-tabel tbody button { opacity: 1 !important; } .lapis, .putar { display: none; } .js [data-gambar] canvas { clip-path: none; } .nav, .saring, .kabut { display: none; } }
