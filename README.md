@@ -62,7 +62,7 @@ Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk s
 
 ### Naufal Ramadhan
 - [x] Kesimpulan (minimal 5 insight, kendala, rencana pengembangan), daftar pustaka, dan Restart & Run All terakhir
-- [x] Gabungkan tulisan semua anggota jadi satu laporan PDF → `laporan/Laporan_Final_Kelompok_Cihuy.pdf`
+- [x] Gabungkan tulisan semua anggota jadi satu laporan PDF → `laporan/Laporan_Final_Project_Visdat_Kelompok_Cihuy.pdf`
 - [x] Gabungkan slide semua anggota jadi satu file → `slide/Presentasi_Kelompok_Cihuy.pptx`, siapkan panduan demo dashboard & latihan bareng → `slide/Panduan_Presentasi_dan_Demo.md`
 
 ### Semua anggota (porsinya sama)
