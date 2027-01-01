@@ -24,7 +24,7 @@
 - [x] **Raffa** — WordCloud, bar chart, peta ISPU, slide 3–4, naskah presentasi
 - [x] **Tristan** — jaringan korelasi, jaringan stasiun–polutan, grafik Bokeh, draf Bab 3.3–3.4, slide 5–6, naskah presentasi
 - [x] **Naufal Rafif** — animasi Plotly, dashboard Chart.js, deploy ke Vercel, draf Bab 3.5–3.6, slide 7–8, naskah presentasi
-- [ ] **Naufal Ramadhan** — kesimpulan & cek akhir, gabung laporan, gabung slide & siapkan presentasi
+- [x] **Naufal Ramadhan** — kesimpulan & cek akhir, gabung laporan, gabung slide & siapkan presentasi
 
 ---
 
@@ -61,9 +61,9 @@ Setiap orang punya **3 pekerjaan utama**, ditambah tugas kecil yang sama untuk s
 - [x] Deploy ke Vercel, tulis link-nya di README dan notebook
 
 ### Naufal Ramadhan
-- [ ] Kesimpulan (minimal 5 insight, kendala, rencana pengembangan), daftar pustaka, dan Restart & Run All terakhir
-- [ ] Gabungkan tulisan semua anggota jadi satu laporan PDF
-- [ ] Gabungkan slide semua anggota jadi satu file, siapkan demo dashboard, dan atur latihan bareng
+- [x] Kesimpulan (minimal 5 insight, kendala, rencana pengembangan), daftar pustaka, dan Restart & Run All terakhir
+- [x] Gabungkan tulisan semua anggota jadi satu laporan PDF → `laporan/Laporan_Final_Kelompok_Cihuy.pdf`
+- [x] Gabungkan slide semua anggota jadi satu file → `slide/Presentasi_Kelompok_Cihuy.pptx`, siapkan panduan demo dashboard & latihan bareng → `slide/Panduan_Presentasi_dan_Demo.md`
 
 ### Semua anggota (porsinya sama)
 - [ ] Tulis bagian laporan sendiri sampai siap tempel. Davu: Bab 1–2 *(draf sudah ada)*. Raffa, Tristan, Naufal Rafif: bagian masing-masing di Bab 3, dari interpretasi di notebook. Naufal Ramadhan: Bab 4.
